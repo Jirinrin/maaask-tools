@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ceremony Check — an almanac for choosing days</title>
+<title>Energy Check — an almanac for choosing your ceremony date</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -142,6 +142,7 @@ select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid va
 .lanes{position:relative;height:100%;min-height:20px}
 .ribbon{
   position:absolute;top:0;bottom:0;width:7px;border-radius:1px;opacity:.85;
+  z-index:1;
 }
 .ribbon-label{
   position:absolute;font-size:.5rem;letter-spacing:.1em;color:var(--ground);
@@ -155,8 +156,15 @@ select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid va
   border-top:1px solid var(--gold-dim);
   margin-top:.4rem;
   display:none;
+  position:relative;
+  z-index:2;
 }
-.detail.open{display:block}
+.detail.open{
+  display:block;
+  background:rgba(0,0,0,.8);
+  border-radius:6px;
+  padding:1rem 1rem 1.4rem;
+}
 .detail h3{
   font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.55rem;
   letter-spacing:-.01em;margin-bottom:.15rem;color:var(--gold);
