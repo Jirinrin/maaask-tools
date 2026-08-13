@@ -232,7 +232,7 @@ footer b{color:var(--gold-dim);font-weight:500}
   padding:.7rem 1rem;box-shadow:0 8px 30px rgba(0,0,0,.5);
   z-index:50;transition:transform .25s ease;font-size:.78rem;color:var(--bone);
 }
-.compare-bar.show{transform:translate(-50%,0)}
+.compare-bar.show{transform:translate(-50%,0);gap:.75rem}
 .compare-bar button{
   font-family:inherit;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
   background:none;border:1px solid var(--line);color:var(--muted);
@@ -241,6 +241,10 @@ footer b{color:var(--gold-dim);font-weight:500}
 #compareOpen{border-color:var(--gold);color:var(--gold)}
 #compareOpen:hover{background:rgba(216,182,115,.1)}
 #compareClear:hover{color:var(--bone);border-color:var(--muted)}
+@media (max-width:560px){
+  .compare-bar{flex-direction:column;gap:.55rem;left:1rem;right:1rem;transform:translateY(140%);width:auto}
+  .compare-bar.show{transform:translateY(0)}
+}
 
 /* ---------- compare modal ---------- */
 .compare-modal{
@@ -289,6 +293,11 @@ footer b{color:var(--gold-dim);font-weight:500}
   background:rgba(216,182,115,.07);font-size:.76rem;line-height:1.6;color:var(--bone);
 }
 .cc-synth::before{content:"✧ ";color:var(--gold)}
+
+@media (max-width:560px){
+  .compare-modal-head{flex-direction:column;align-items:stretch;gap:.7rem}
+  .compare-modal-actions{justify-content:space-between}
+}
 
 @media print{
   body>*:not(.compare-modal){display:none!important}
@@ -482,7 +491,7 @@ nl:{
   daysSuffix:"dagen",
   compareCount:n=>n+(n===1?" dag geselecteerd":" dagen geselecteerd"),
   clear:"Wissen", readSideBySide:"Naast elkaar lezen ✦",
-  compareModalAria:"Vergelijking van dagen", compareModalTitle:"De dagen naast elkaar lezen",
+  compareModalAria:"Vergelijking van dagen", compareModalTitle:"De dagen naast elkaar",
   printSave:"Afdrukken / opslaan als PDF", closeAria:"Sluiten",
   addToComparison:"Toevoegen aan vergelijking",
   addDayToComparison:(d,m,y)=>`Voeg ${d} ${m} ${y} toe aan vergelijking`,
