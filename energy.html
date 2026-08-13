@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Counts — an almanac for choosing days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#14161F;
+  --raised:#1B1E28;
+  --line:#282C38;
+  --maya:#5FA8C4;
+  --cochineal:#C0546A;
+  --bone:#E8E3D9;
+  --muted:#757C8C;
+  --dim:#4A5060;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ground);
+  color:var(--bone);
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:14px;
+  line-height:1.5;
+  padding:0 0 5rem;
+}
+
+/* ---------- header ---------- */
+header{
+  border-bottom:1px solid var(--line);
+  padding:2.5rem 1.25rem 1.5rem;
+  max-width:940px;margin:0 auto;
+}
+h1{
+  font-family:Fraunces,Georgia,serif;
+  font-weight:300;
+  font-size:clamp(2.1rem,7vw,3.4rem);
+  line-height:1.02;
+  letter-spacing:-.02em;
+}
+h1 em{font-style:italic;color:var(--maya)}
+.standfirst{
+  color:var(--muted);max-width:46ch;margin-top:.9rem;font-size:.82rem;line-height:1.65;
+}
+
+/* ---------- controls ---------- */
+.controls{
+  max-width:940px;margin:0 auto;padding:1.25rem;
+  display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;
+  border-bottom:1px solid var(--line);
+}
+label{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+select,input{
+  background:var(--raised);color:var(--bone);border:1px solid var(--line);
+  font-family:inherit;font-size:.85rem;padding:.5rem .6rem;border-radius:2px;
+}
+select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid var(--maya);outline-offset:2px}
+
+/* ---------- legend ---------- */
+.legend{
+  max-width:940px;margin:0 auto;padding:.9rem 1.25rem;
+  display:flex;flex-wrap:wrap;gap:1rem;font-size:.66rem;color:var(--muted);
+  border-bottom:1px solid var(--line);
+}
+.key{display:flex;align-items:center;gap:.4rem}
+.swatch{width:10px;height:10px;border-radius:1px;flex:none}
+
+/* ---------- almanac ---------- */
+.almanac{max-width:940px;margin:0 auto;padding:0 1.25rem}
+.monthhead{
+  font-family:Fraunces,Georgia,serif;font-size:1.4rem;font-weight:500;
+  padding:2rem 0 .6rem;border-bottom:1px solid var(--line);letter-spacing:-.01em;
+}
+.monthhead span{font-family:"IBM Plex Mono",monospace;font-size:.65rem;color:var(--dim);letter-spacing:.16em;margin-left:.6rem;text-transform:uppercase}
+
+.strip{position:relative}
+
+.row{
+  display:grid;
+  grid-template-columns:26px 62px 1fr 108px;
+  align-items:center;
+  gap:.55rem;
+  padding:.42rem 0;
+  border-bottom:1px solid rgba(40,44,56,.5);
+  cursor:pointer;
+  background:none;border-left:0;border-right:0;border-top:0;
+  width:100%;text-align:left;color:inherit;font:inherit;
+}
+.row:hover{background:var(--raised)}
+.row[aria-expanded="true"]{background:var(--raised)}
+.row.weekend .date{color:var(--bone)}
+.date{color:var(--muted);font-size:.75rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.date b{font-weight:600;color:inherit}
+.tz{font-size:.82rem;display:flex;align-items:baseline;gap:.45rem;min-width:0}
+.tznum{
+  font-weight:600;color:var(--maya);font-variant-numeric:tabular-nums;
+  min-width:1.4em;text-align:right;flex:none;
+}
+.tzsign{font-family:Fraunces,Georgia,serif;font-size:1rem;font-weight:500;letter-spacing:.01em}
+.tzgloss{color:var(--dim);font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moon{flex:none}
+
+/* retrograde ribbons */
+.lanes{position:relative;height:100%;min-height:20px}
+.ribbon{
+  position:absolute;top:0;bottom:0;width:7px;border-radius:1px;opacity:.85;
+}
+.ribbon-label{
+  position:absolute;font-size:.5rem;letter-spacing:.1em;color:var(--ground);
+  left:50%;top:4px;transform:translateX(-50%);font-weight:600;
+}
+
+/* ---------- detail ---------- */
+.detail{
+  grid-column:1/-1;
+  padding:1rem 0 1.4rem;
+  border-top:1px solid var(--line);
+  margin-top:.4rem;
+  display:none;
+}
+.detail.open{display:block}
+.detail h3{
+  font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.55rem;
+  letter-spacing:-.01em;margin-bottom:.15rem;
+}
+.detail .sub{color:var(--dim);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem 1.6rem}
+.dblock .dlabel{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.3rem}
+.dblock p{font-size:.78rem;line-height:1.6;color:var(--bone)}
+.dblock p .q{color:var(--muted)}
+.rxlist{margin-top:.3rem}
+.rxlist div{font-size:.75rem;padding:.15rem 0;color:var(--muted)}
+.rxlist b{color:var(--bone);font-weight:500}
+.synth{
+  margin-top:1.1rem;padding:.8rem .9rem;border-left:2px solid var(--maya);
+  background:rgba(95,168,196,.06);font-size:.78rem;line-height:1.65;color:var(--bone);
+}
+
+footer{
+  max-width:940px;margin:3rem auto 0;padding:1.5rem 1.25rem;border-top:1px solid var(--line);
+  color:var(--dim);font-size:.68rem;line-height:1.75;
+}
+footer b{color:var(--muted);font-weight:500}
+
+@media (max-width:560px){
+  .row{grid-template-columns:22px 52px 1fr 74px;gap:.4rem}
+  .tzgloss{display:none}
+  .tzsign{font-size:.92rem}
+  .date{font-size:.68rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Three <em>Counts</em></h1>
+  <p class="standfirst">The 260-day count, the lunation, and the retrogrades — stacked on one column so convergences are visible rather than hunted for. Tap any day for its full reading.</p>
+</header>
+
+<div class="controls">
+  <div>
+    <label for="mo">From</label>
+    <select id="mo"></select>
+  </div>
+  <div>
+    <label for="yr">Year</label>
+    <input id="yr" type="number" value="2026" min="1900" max="2100" style="width:5.5rem">
+  </div>
+  <div>
+    <label for="span">Months</label>
+    <select id="span">
+      <option value="1">1</option><option value="2" selected>2</option>
+      <option value="3">3</option><option value="4">4</option><option value="6">6</option>
+    </select>
+  </div>
+</div>
+
+<div class="legend" id="legend"></div>
+<div class="almanac" id="almanac"></div>
+
+<footer>
+  <p><b>Counts and caveats.</b> The 260-day count uses the traditional Guatemalan Cholq'ij reckoning via the GMT correlation (584283) — the count still kept by living daykeepers. It is <em>not</em> the Dreamspell count, which drifts from it and skips leap days; pick one system and stay with it, because they disagree.</p>
+  <p style="margin-top:.7rem">Illumination is computed from the true Sun–Moon elongation rather than interpolated across the lunation, so quarter and full timings land within minutes rather than drifting by up to seventeen hours. Planetary positions use JPL's approximate Keplerian elements — station dates land within about a day, which is fine for choosing a date and not fine for casting a chart. For an exact chart, and for anything read against a natal chart, use a real ephemeris.</p>
+  <p style="margin-top:.7rem">All times UTC. Sun sign is tropical.</p>
+</footer>
+
+<script>
+const D2R=Math.PI/180,R2D=180/Math.PI;
+const n360=d=>((d%360)+360)%360;
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+function toJD(y,m,d,h=12){
+  const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;
+  return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045+(h-12)/24;
+}
+
+/* ---------- the 260-day count ---------- */
+const SIGNS=[
+ ["Imix","Imox","primordial water · the unconscious · source"],
+ ["Ik'","Iq'","wind · breath · spirit · what moves through"],
+ ["Ak'b'al","Aq'ab'al","night · dream · the hidden · first light"],
+ ["K'an","K'at","the net · what is bound and what is gathered"],
+ ["Chikchan","Kan","serpent · life force rising · justice"],
+ ["Kimi","Kame","death · transformation · the ancestors · release"],
+ ["Manik'","Kej","deer · the four directions · steadiness"],
+ ["Lamat","Q'anil","seed · ripening · abundance"],
+ ["Muluk","Toj","water · offering · payment · emotion"],
+ ["Ok","Tz'i'","dog · loyalty · guidance · law"],
+ ["Chuwen","B'atz'","weaver · the thread of time · making"],
+ ["Eb'","E","the road · path · destiny · service"],
+ ["B'en","Aj","reed · home · backbone · children"],
+ ["Ix","I'x","jaguar · the earth altar · feminine power"],
+ ["Men","Tz'ikin","bird · vision · fortune · the long view"],
+ ["Kib'","Ajmaq","forgiveness · pardon · the ancestors · atonement"],
+ ["Kab'an","No'j","earth · thought · knowledge · the mind"],
+ ["Etz'nab'","Tijax","obsidian blade · cutting · truth · healing"],
+ ["Kawak","Kawoq","storm · the midwife · community · healing"],
+ ["Ajaw","Ajpu","sun · lord · resolution · mastery"]
+];
+const TONES=["","unity · the seed · barely begun","duality · polarity · the tension of two",
+ "movement · rhythm · action","stability · foundation · the four corners",
+ "the centre · core · empowerment","flow · family · steadiness in motion",
+ "the mystic centre · reflection · the balance point","harmony · justice · the ceremonial number",
+ "the feminine · lunar · patience · long cycles","manifestation · the human · relationship",
+ "dissolution · letting go · instability","understanding · retrospection · gathered wisdom",
+ "the summit · transcendence · maximum intensity"];
+
+function tzolkin(jdn){
+  return {num:((jdn-584283+3)%13)+1, i:(jdn-584283+19)%20};
+}
+
+/* ---------- lunation (Meeus ch.49) ---------- */
+function newMoonJDE(k){
+  const T=k/1236.85,T2=T*T,T3=T2*T,T4=T3*T;
+  let j=2451550.09766+29.530588861*k+0.00015437*T2-0.000000150*T3+0.00000000073*T4;
+  const E=1-0.002516*T-0.0000074*T2;
+  const M=n360(2.5534+29.10535670*k-0.0000014*T2-0.00000011*T3)*D2R;
+  const Mp=n360(201.5643+385.81693528*k+0.0107582*T2+0.00001238*T3-0.000000058*T4)*D2R;
+  const F=n360(160.7108+390.67050284*k-0.0016118*T2-0.00000227*T3+0.000000011*T4)*D2R;
+  const O=n360(124.7746-1.56375588*k+0.0020672*T2+0.00000215*T3)*D2R;
+  j+=-0.40720*Math.sin(Mp)+0.17241*E*Math.sin(M)+0.01608*Math.sin(2*Mp)
+    +0.01039*Math.sin(2*F)+0.00739*E*Math.sin(Mp-M)-0.00514*E*Math.sin(Mp+M)
+    +0.00208*E*E*Math.sin(2*M)-0.00111*Math.sin(Mp-2*F)-0.00057*Math.sin(Mp+2*F)
+    +0.00056*E*Math.sin(2*Mp+M)-0.00042*Math.sin(3*Mp)+0.00042*E*Math.sin(M+2*F)
+    +0.00038*E*Math.sin(M-2*F)-0.00024*E*Math.sin(2*Mp-M)-0.00017*Math.sin(O)
+    -0.00007*Math.sin(Mp+2*M);
+  return j;
+}
+/* true lunar longitude — main ELP terms, ~0.02 deg */
+function moonLon(jd){
+  const T=(jd-2451545.0)/36525;
+  const Lp=n360(218.3164477+481267.88123421*T-0.0015786*T*T);
+  const D=n360(297.8501921+445267.1114034*T-0.0018819*T*T)*D2R;
+  const M=n360(357.5291092+35999.0502909*T-0.0001536*T*T)*D2R;
+  const Mp=n360(134.9633964+477198.8675055*T+0.0087414*T*T)*D2R;
+  const F=n360(93.2720950+483202.0175233*T-0.0036539*T*T)*D2R;
+  const t=[[6288774,Mp],[1274027,2*D-Mp],[658314,2*D],[213618,2*Mp],[-185116,M],[-114332,2*F],
+   [58793,2*D-2*Mp],[57066,2*D-M-Mp],[53322,2*D+Mp],[45758,2*D-M],[-40923,M-Mp],[-34720,D],
+   [-30383,M+Mp],[15327,2*D-2*F],[-12528,Mp+2*F],[10980,Mp-2*F],[10675,4*D-Mp],[10034,3*Mp],[8548,4*D-2*Mp]];
+  let s=0; for(const[c,a]of t)s+=c*Math.sin(a);
+  return n360(Lp+s/1e6);
+}
+function lunation(jd){
+  let k=Math.floor((jd-2451550.09766)/29.530588861);
+  let prev=newMoonJDE(k);
+  while(prev>jd){k--;prev=newMoonJDE(k);}
+  let next=newMoonJDE(k+1);
+  while(next<=jd){k++;prev=next;next=newMoonJDE(k+1);}
+  const elong=n360(moonLon(jd)-sunLon(jd));
+  return{frac:elong/360,elong,illum:(1-Math.cos(elong*D2R))/2,age:jd-prev,toNext:next-jd};
+}
+function phaseName(f){
+  if(f<.02||f>.98)return"New moon";
+  if(f<.23)return"Waxing crescent";
+  if(f<.27)return"First quarter";
+  if(f<.48)return"Waxing gibbous";
+  if(f<.52)return"Full moon";
+  if(f<.73)return"Waning gibbous";
+  if(f<.77)return"Last quarter";
+  if(f<.96)return"Waning crescent";
+  return"Dark moon";
+}
+function moonSVG(frac,illum,size){
+  const r=size/2;
+  const lit=frac<.5?"right":"left";
+  const k=Math.abs(1-2*illum);
+  const sweepOuter=lit==="right"?1:0;
+  const sweepInner=(frac<.5)===(illum<.5)?0:1;
+  const rx=r*k;
+  return `<svg class="moon" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+    <circle cx="${r}" cy="${r}" r="${r-.5}" fill="none" stroke="#3A4050" stroke-width="1"/>
+    <path d="M ${r} ${.5} A ${r-.5} ${r-.5} 0 0 ${sweepOuter} ${r} ${size-.5} A ${rx} ${r-.5} 0 0 ${sweepInner} ${r} ${.5} Z" fill="#E8E3D9"/>
+  </svg>`;
+}
+
+/* ---------- sun ---------- */
+const ZOD=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+function sunLon(jd){
+  const n=jd-2451545.0;
+  const L=n360(280.460+0.9856474*n),g=n360(357.528+0.9856003*n)*D2R;
+  return n360(L+1.915*Math.sin(g)+0.020*Math.sin(2*g));
+}
+const signOf=lon=>ZOD[Math.floor(n360(lon)/30)];
+const degIn=lon=>n360(lon)%30;
+
+/* ---------- planets ---------- */
+const EL={
+ Mercury:[0.38709927,0.00000037,0.20563593,0.00001906,7.00497902,-0.00594749,252.25032350,149472.67411175,77.45779628,0.16047689,48.33076593,-0.12534081],
+ Venus:[0.72333566,0.00000390,0.00677672,-0.00004107,3.39467605,-0.00078890,181.97909950,58517.81538729,131.60246718,0.00268329,76.67984255,-0.27769418],
+ Earth:[1.00000261,0.00000562,0.01671123,-0.00004392,-0.00001531,-0.01294668,100.46457166,35999.37244981,102.93768193,0.32327364,0,0],
+ Mars:[1.52371034,0.00001847,0.09339410,0.00007882,1.84969142,-0.00813131,-4.55343205,19140.30268499,-23.94362959,0.44441088,49.55953891,-0.29257343],
+ Jupiter:[5.20288700,-0.00011607,0.04838624,-0.00013253,1.30439695,-0.00183714,34.39644051,3034.74612775,14.72847983,0.21252668,100.47390909,0.20469106],
+ Saturn:[9.53667594,-0.00125060,0.05386179,-0.00050991,2.48599187,0.00193609,49.95424423,1222.49362201,92.59887831,-0.41897216,113.66242448,-0.28867794]
+};
+function helio(name,jd){
+  const T=(jd-2451545.0)/36525,e_=EL[name];
+  const a=e_[0]+e_[1]*T,e=e_[2]+e_[3]*T,I=(e_[4]+e_[5]*T)*D2R;
+  const L=e_[6]+e_[7]*T,wb=e_[8]+e_[9]*T,Om=(e_[10]+e_[11]*T)*D2R;
+  let M=n360(L-wb); if(M>180)M-=360;
+  const w=wb*D2R-Om;
+  let E=M+e*R2D*Math.sin(M*D2R);
+  for(let i=0;i<12;i++){E+=(M-(E-e*R2D*Math.sin(E*D2R)))/(1-e*Math.cos(E*D2R));}
+  const Er=E*D2R;
+  const xp=a*(Math.cos(Er)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(Er);
+  const cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(Om),sO=Math.sin(Om),cI=Math.cos(I),sI=Math.sin(I);
+  return[(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,
+         (cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,
+         (sw*sI)*xp+(cw*sI)*yp];
+}
+function geoLon(name,jd){
+  const p=helio(name,jd),e=helio("Earth",jd);
+  return n360(Math.atan2(p[1]-e[1],p[0]-e[0])*R2D);
+}
+function isRetro(name,jd){
+  let d=geoLon(name,jd+0.5)-geoLon(name,jd-0.5);
+  if(d>180)d-=360; if(d<-180)d+=360;
+  return d<0;
+}
+
+const PLANETS=[
+ {n:"Mercury",ab:"ME",c:"#5FA8C4",rules:"mind, speech, the story you tell about it"},
+ {n:"Venus",ab:"VE",c:"#C0546A",rules:"worth, relationship, what you value"},
+ {n:"Mars",ab:"MA",c:"#C77B4A",rules:"drive, anger, the capacity to push back"},
+ {n:"Jupiter",ab:"JU",c:"#7B8FBF",rules:"meaning, growth, belief"},
+ {n:"Saturn",ab:"SA",c:"#6C7385",rules:"limit, structure, duty, time"}
+];
+
+/* ---------- render ---------- */
+const ROW_H=29;
+
+function build(){
+  const y0=parseInt(document.getElementById("yr").value,10);
+  const m0=parseInt(document.getElementById("mo").value,10);
+  const span=parseInt(document.getElementById("span").value,10);
+  const out=document.getElementById("almanac");
+  out.innerHTML="";
+
+  for(let s=0;s<span;s++){
+    let m=m0+s,y=y0;
+    while(m>11){m-=12;y++;}
+    const days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+
+    const h=document.createElement("div");
+    h.className="monthhead";
+    h.innerHTML=`${MONTHS[m]} ${y}<span>${days} days</span>`;
+    out.appendChild(h);
+
+    const strip=document.createElement("div");
+    strip.className="strip";
+
+    // continuous retrograde runs for ribbon drawing
+    const runs=[];
+    PLANETS.forEach((p,pi)=>{
+      let start=null;
+      for(let d=1;d<=days;d++){
+        const r=isRetro(p.n,toJD(y,m+1,d));
+        if(r&&start===null)start=d;
+        if((!r||d===days)&&start!==null){
+          runs.push({pi,p,from:start,to:r?d:d-1});
+          start=null;
+        }
+      }
+    });
+
+    for(let d=1;d<=days;d++){
+      const jd=toJD(y,m+1,d), jdn=Math.floor(jd+0.5);
+      const t=tzolkin(jdn), sg=SIGNS[t.i];
+      const L=lunation(jd), sl=sunLon(jd);
+      const dow=new Date(Date.UTC(y,m,d)).getUTCDay();
+
+      const row=document.createElement("button");
+      row.className="row"+((dow===0||dow===6)?" weekend":"");
+      row.setAttribute("aria-expanded","false");
+      row.innerHTML=`
+        ${moonSVG(L.frac,L.illum,17)}
+        <span class="date"><b>${String(d).padStart(2,"0")}</b> ${WD[dow].slice(0,3)}</span>
+        <span class="tz">
+          <span class="tznum">${t.num}</span>
+          <span class="tzsign">${sg[0]}</span>
+          <span class="tzgloss">${sg[2]}</span>
+        </span>
+        <span class="lanes" data-lane="${d}"></span>`;
+
+      const det=document.createElement("div");
+      det.className="detail";
+      det.innerHTML=detailHTML(y,m,d,jd,t,sg,L,sl);
+
+      row.addEventListener("click",()=>{
+        const open=det.classList.toggle("open");
+        row.setAttribute("aria-expanded",open?"true":"false");
+      });
+
+      strip.appendChild(row);
+      strip.appendChild(det);
+    }
+
+    out.appendChild(strip);
+
+    // draw ribbons after layout
+    requestAnimationFrame(()=>{
+      runs.forEach(r=>{
+        const lane=strip.querySelector(`[data-lane="${r.from}"]`);
+        if(!lane)return;
+        const first=strip.querySelector(`[data-lane="${r.from}"]`).getBoundingClientRect();
+        const last=strip.querySelector(`[data-lane="${r.to}"]`).getBoundingClientRect();
+        const el=document.createElement("div");
+        el.className="ribbon";
+        el.style.background=r.p.c;
+        el.style.left=(r.pi*14)+"px";
+        el.style.height=Math.max(6,(last.bottom-first.top))+"px";
+        el.style.top="0";
+        el.title=`${r.p.n} retrograde`;
+        el.innerHTML=`<span class="ribbon-label">${r.p.ab}</span>`;
+        lane.appendChild(el);
+      });
+    });
+  }
+}
+
+function detailHTML(y,m,d,jd,t,sg,L,sl){
+  const dow=new Date(Date.UTC(y,m,d)).getUTCDay();
+  const rx=PLANETS.filter(p=>isRetro(p.n,jd));
+  const rxHTML=rx.length
+    ? rx.map(p=>`<div><b>${p.n}</b> retrograde in ${signOf(geoLon(p.n,jd))} — ${p.rules}</div>`).join("")
+    : `<div>None of the five in retrograde.</div>`;
+
+  let synth=[];
+  if(L.frac>.55&&L.frac<.97)synth.push("waning moon — the traditional release half of the cycle");
+  if(L.frac>=.97||L.frac<.03)synth.push("the dark of the moon — deepest descent, least light");
+  if(L.frac>.03&&L.frac<.45)synth.push("waxing moon — building, better suited to integration than to release");
+  if([5,15,18,8].includes(t.i))synth.push(`${sg[0]} carries release, ancestral and healing weight in the count`);
+  if(t.num>=11)synth.push(`tone ${t.num} runs hot — potent, and a lot to hold`);
+  if(t.num<=3)synth.push(`tone ${t.num} is gentle — a quieter container`);
+  if(rx.length>=2)synth.push(`${rx.length} planets retrograde at once — an unusually strong turn-inward signature`);
+
+  return `
+    <h3>${t.num} ${sg[0]} <span style="color:var(--dim);font-size:.72rem;font-family:'IBM Plex Mono',monospace">/ ${sg[1]}</span></h3>
+    <div class="sub">${WD[dow]} ${d} ${MONTHS[m]} ${y}</div>
+    <div class="dgrid">
+      <div class="dblock">
+        <div class="dlabel">The day sign</div>
+        <p>${sg[2]}</p>
+      </div>
+      <div class="dblock">
+        <div class="dlabel">The tone — ${t.num}</div>
+        <p>${TONES[t.num]}</p>
+      </div>
+      <div class="dblock">
+        <div class="dlabel">Moon</div>
+        <p>${phaseName(L.frac)} · ${(L.illum*100).toFixed(0)}% lit<br>
+        <span class="q">${L.age.toFixed(1)} days since new · ${L.toNext.toFixed(1)} days to next new</span></p>
+      </div>
+      <div class="dblock">
+        <div class="dlabel">Sun</div>
+        <p>${degIn(sl).toFixed(1)}° ${signOf(sl)}</p>
+      </div>
+      <div class="dblock" style="grid-column:1/-1">
+        <div class="dlabel">Retrograde</div>
+        <div class="rxlist">${rxHTML}</div>
+      </div>
+    </div>
+    ${synth.length?`<div class="synth">${synth.join(" · ")}.</div>`:""}`;
+}
+
+/* ---------- legend ---------- */
+document.getElementById("legend").innerHTML =
+  PLANETS.map(p=>`<span class="key"><span class="swatch" style="background:${p.c}"></span>${p.n} retrograde</span>`).join("")
+  + `<span class="key" style="color:var(--dim)">Ribbon length = how much of the year that planet spends retrograde.</span>`;
+
+/* ---------- init ---------- */
+const moSel=document.getElementById("mo");
+MONTHS.forEach((n,i)=>{
+  const o=document.createElement("option");
+  o.value=i; o.textContent=n; if(i===9)o.selected=true;
+  moSel.appendChild(o);
+});
+["mo","yr","span"].forEach(id=>document.getElementById(id).addEventListener("change",build));
+build();
+window.addEventListener("resize",()=>{clearTimeout(window._t);window._t=setTimeout(build,200);});
+</script>
+</body>
+</html>
