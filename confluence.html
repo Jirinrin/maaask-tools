@@ -89,6 +89,12 @@ select,input{
   font-family:inherit;font-size:.85rem;padding:.5rem .6rem;border-radius:2px;
 }
 select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lang-toggle{
+  font-family:inherit;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  background:none;border:1px solid var(--gold-dim);color:var(--gold-dim);
+  padding:.5rem .7rem;border-radius:2px;cursor:pointer;margin-left:auto;
+}
+.lang-toggle:hover{color:var(--gold);border-color:var(--gold)}
 
 /* ---------- legend ---------- */
 .legend{
@@ -144,7 +150,7 @@ select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid va
   text-shadow:0 0 10px rgba(216,182,115,.35);
 }
 .tzsign{font-family:Fraunces,Georgia,serif;font-size:1rem;font-weight:500;letter-spacing:.01em;color:var(--bone)}
-.tzgloss{color:var(--dim);font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tzgloss{color:var(--dim);font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:.5em}
 .moon{flex:none}
 
 /* retrograde ribbons */
@@ -154,7 +160,7 @@ select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid va
   z-index:1;
 }
 .ribbon-label{
-  position:absolute;font-size:.5rem;letter-spacing:.1em;color:var(--ground);
+  position:absolute;font-size:.3rem;letter-spacing:.1em;color:var(--ground);
   left:50%;top:4px;transform:translateX(-50%);font-weight:600;
 }
 
@@ -189,8 +195,10 @@ select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid va
   color:var(--dim);list-style:none;user-select:none;
 }
 .dblock summary::-webkit-details-marker{display:none}
-.dblock summary::before{content:"+ more";}
-.dblock details[open] summary::before{content:"– less";}
+body.lang-en .dblock summary::before{content:"+ more";}
+body.lang-en .dblock details[open] summary::before{content:"– less";}
+body.lang-nl .dblock summary::before{content:"+ meer";}
+body.lang-nl .dblock details[open] summary::before{content:"– minder";}
 .dblock summary:hover{color:var(--gold)}
 .dblock details p{margin-top:.5rem;font-size:.76rem;line-height:1.7;color:var(--muted)}
 .rxlist{margin-top:.3rem}
@@ -290,31 +298,32 @@ footer b{color:var(--gold-dim);font-weight:500}
 }
 </style>
 </head>
-<body>
+<body class="lang-en">
 
 <header>
   <div class="ornament">✦ ✧ ☾ ✧ ✦</div>
-  <h1>Confluence <em>Calendar</em></h1>
-  <p class="standfirst">The 260-day count, the lunation, and the retrogrades — stacked on one column so convergences are visible rather than hunted for. Tap any day for its full reading.</p>
+  <h1>Confluence <em id="titleWord">Calendar</em></h1>
+  <p class="standfirst" id="standfirst">The 260-day Mayan count, the lunation, and the retrogrades — stacked on one column so convergences are visible rather than hunted for. Tap any day for its full reading.</p>
   <div class="zodiac-belt">♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓</div>
 </header>
 
 <div class="controls">
   <div>
-    <label for="mo">From</label>
+    <label for="mo" id="lblFrom">From</label>
     <select id="mo"></select>
   </div>
   <div>
-    <label for="yr">Year</label>
+    <label for="yr" id="lblYear">Year</label>
     <input id="yr" type="number" min="1900" max="2100" style="width:5.5rem">
   </div>
   <div>
-    <label for="span">Months</label>
+    <label for="span" id="lblSpan">Months</label>
     <select id="span">
       <option value="1">1</option><option value="2" selected>2</option>
       <option value="3">3</option><option value="4">4</option><option value="6">6</option>
     </select>
   </div>
+  <button class="lang-toggle" id="langToggle" type="button">NL</button>
 </div>
 
 <div class="legend" id="legend"></div>
@@ -331,7 +340,7 @@ footer b{color:var(--gold-dim);font-weight:500}
 <div class="compare-modal" id="compareModal" role="dialog" aria-modal="true" aria-label="Day comparison">
   <div class="compare-modal-inner">
     <div class="compare-modal-head">
-      <div class="compare-modal-title">Reading the days side by side</div>
+      <div class="compare-modal-title" id="compareModalTitle">Reading the days side by side</div>
       <div class="compare-modal-actions">
         <button id="comparePrint" type="button">Print / save as PDF</button>
         <button id="compareClose" type="button" aria-label="Close">✕</button>
@@ -341,55 +350,91 @@ footer b{color:var(--gold-dim);font-weight:500}
   </div>
 </div>
 
-<footer>
-  <p><b>Counts and caveats.</b> The 260-day count uses the traditional Guatemalan Cholq'ij reckoning via the GMT correlation (584283) — the count still kept by living daykeepers. It is <em>not</em> the Dreamspell count, which drifts from it and skips leap days; pick one system and stay with it, because they disagree. For further reading on the Cholq'ij and the daily energies, see <a href="https://thefourpillars.net/category/chol-qij-the-energies-of-the-days/" style="color:var(--gold-dim)">thefourpillars.net</a>.</p>
-  <p style="margin-top:.7rem">Illumination is computed from the true Sun–Moon elongation rather than interpolated across the lunation, so quarter and full timings land within minutes rather than drifting by up to seventeen hours. Planetary positions use JPL's approximate Keplerian elements — station dates land within about a day, which is fine for choosing a date and not fine for casting a chart. For an exact chart, and for anything read against a natal chart, use a real ephemeris.</p>
-  <p style="margin-top:.7rem">All times UTC. Sun sign is tropical.</p>
-</footer>
+<footer id="footer"></footer>
 
 <script>
 const D2R=Math.PI/180,R2D=180/Math.PI;
 const n360=d=>((d%360)+360)%360;
-const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+/* ---------- Maya day-sign / tone names are proper nouns and stay constant across languages ---------- */
+const SIGN_NAMES=[
+ ["Imox","Imix"],["Iq'","Ik'"],["Aq'ab'al","Ak'b'al"],["K'at","K'an"],["Kan","Chikchan"],
+ ["Kame","Kimi"],["Kej","Manik'"],["Q'anil","Lamat"],["Toj","Muluk"],["Tz'i'","Ok"],
+ ["B'atz'","Chuwen"],["E","Eb'"],["Aj","B'en"],["I'x","Ix"],["Tz'ikin","Men"],
+ ["Ajmaq","Kib'"],["No'j","Kab'an"],["Tijax","Etz'nab'"],["Kawoq","Kawak"],["Ajpu","Ajaw"]
+];
 
 function toJD(y,m,d,h=12){
   const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;
   return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045+(h-12)/24;
 }
 
-/* ---------- the 260-day count ---------- */
-const SIGNS=[
- ["Imox","Imix","primordial water · the unconscious · source"],
- ["Iq'","Ik'","wind · breath · spirit · what moves through"],
- ["Aq'ab'al","Ak'b'al","night · dream · the hidden · first light"],
- ["K'at","K'an","ripening seed · abundance · what's ready to be harvested"],
- ["Kan","Chikchan","serpent · life force rising · justice"],
- ["Kame","Kimi","death · transformation · the ancestors · release"],
- ["Kej","Manik'","deer · the four directions · steadiness"],
- ["Q'anil","Lamat","seed · ripening · abundance"],
- ["Toj","Muluk","water · offering · payment · emotion"],
- ["Tz'i'","Ok","dog · loyalty · guidance · law"],
- ["B'atz'","Chuwen","weaver · the sacred thread · making · play"],
- ["E","Eb'","the road · path · destiny · service"],
- ["Aj","B'en","reed · home · backbone · children"],
- ["I'x","Ix","jaguar · the earth altar · feminine power"],
- ["Tz'ikin","Men","bird · vision · fortune · the long view"],
- ["Ajmaq","Kib'","forgiveness · pardon · the ancestors · atonement"],
- ["No'j","Kab'an","earth · thought · knowledge · the mind"],
- ["Tijax","Etz'nab'","obsidian blade · cutting · truth · healing"],
- ["Kawoq","Kawak","storm · the midwife · community · healing"],
- ["Ajpu","Ajaw","sun · lord · resolution · mastery"]
-];
-const TONES=["","unity · the seed · barely begun","duality · polarity · the tension of two",
- "movement · rhythm · action","stability · foundation · the four corners",
- "the centre · core · empowerment","flow · family · steadiness in motion",
- "the mystic centre · reflection · the balance point","harmony · justice · the ceremonial number",
- "the feminine · lunar · patience · long cycles","manifestation · the human · relationship",
- "dissolution · letting go · instability","understanding · retrospection · gathered wisdom",
- "the summit · transcendence · maximum intensity"];
+/* ---------- i18n ---------- */
+let LANG=localStorage.getItem("confluence-lang")||"en";
 
-const SIGN_DEEP=[
+const I18N={
+en:{
+  months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+  wd:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+  zod:["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],
+  titleWord:"Calendar",
+  standfirst:"The 260-day Mayan count, the lunation, and the retrogrades — stacked on one column so convergences are visible rather than hunted for. Tap any day for its full reading.",
+  lblFrom:"From", lblYear:"Year", lblSpan:"Months",
+  daysSuffix:"days",
+  compareCount:n=>n+(n===1?" day selected":" days selected"),
+  clear:"Clear", readSideBySide:"Read side by side ✦",
+  compareModalAria:"Day comparison", compareModalTitle:"Reading the days side by side",
+  printSave:"Print / save as PDF", closeAria:"Close",
+  addToComparison:"Add to comparison",
+  addDayToComparison:(d,m,y)=>`Add ${d} ${m} ${y} to comparison`,
+  daySignLabel:"The day sign", toneLabel:n=>`The tone — ${n}`, toneWordCompare:"Tone",
+  moonLabel:"☽ Moon", sunLabel:"☉ Sun", retrogradeLabel:"Retrograde",
+  sinceNew:(age,toNext)=>`${age} days since new · ${toNext} days to next new`,
+  litSuffix:"% lit",
+  noneRetro:"None of the five in retrograde.",
+  noneRetroClear:"None of the five in retrograde — a clear sky.",
+  retroIn:sign=>`retrograde in ${sign}`,
+  retroInRules:(sign,rules)=>`retrograde in ${sign} — ${rules}`,
+  legendSuffix:"retrograde",
+  legendNote:"Ribbon length = how much of the year that planet spends retrograde.",
+  phaseNames:["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent","Dark moon"],
+  synthWaningCompare:"a waning moon — the traditional half for release and letting go",
+  synthDarkCompare:"dark of the moon — deepest descent, quietest light",
+  synthWaxingCompare:"a waxing moon — building energy, well suited to setting intention",
+  ancestralCompare:sign=>`${sign} carries ancestral and healing weight in the count`,
+  synthWaningDetail:"waning moon — the traditional release half of the cycle",
+  synthDarkDetail:"the dark of the moon — deepest descent, least light",
+  synthWaxingDetail:"waxing moon — building, better suited to integration than to release",
+  ancestralDetail:sign=>`${sign} carries release, ancestral and healing weight in the count`,
+  toneHot:n=>`tone ${n} runs hot — potent, and a lot to hold`,
+  toneGentle:n=>`tone ${n} is gentle — a quieter container`,
+  multiRetro:n=>`${n} planets retrograde at once — an unusually strong turn-inward signature`,
+  planetRules:{Mercury:"mind, speech, the story you tell about it",Venus:"worth, relationship, what you value",
+    Mars:"drive, anger, the capacity to push back",Jupiter:"meaning, growth, belief",Saturn:"limit, structure, duty, time"},
+  planetNames:{Mercury:"Mercury",Venus:"Venus",Mars:"Mars",Jupiter:"Jupiter",Saturn:"Saturn"},
+  footer:[
+   `<b>Counts and caveats.</b> The 260-day Mayan count uses the traditional Guatemalan Cholq'ij reckoning via the GMT correlation (584283) — the count still kept by living daykeepers. It is <em>not</em> the Dreamspell count, which drifts from it and skips leap days; pick one system and stay with it, because they disagree. For further reading on the Cholq'ij and the daily energies, see <a href="https://thefourpillars.net/category/chol-qij-the-energies-of-the-days/" style="color:var(--gold-dim)">thefourpillars.net</a>.`,
+   `Illumination is computed from the true Sun–Moon elongation rather than interpolated across the lunation, so quarter and full timings land within minutes rather than drifting by up to seventeen hours. Planetary positions use JPL's approximate Keplerian elements — station dates land within about a day, which is fine for choosing a date and not fine for casting a chart. For an exact chart, and for anything read against a natal chart, use a real ephemeris.`,
+   `All times UTC. Sun sign is tropical.`
+  ],
+  signGloss:["primordial water · the unconscious · source","wind · breath · spirit · what moves through",
+   "night · dream · the hidden · first light","ripening seed · abundance · what's ready to be harvested",
+   "serpent · life force rising · justice","death · transformation · the ancestors · release",
+   "deer · the four directions · steadiness","seed · ripening · abundance",
+   "water · offering · payment · emotion","dog · loyalty · guidance · law",
+   "weaver · the sacred thread · making · play","the road · path · destiny · service",
+   "reed · home · backbone · children","jaguar · the earth altar · feminine power",
+   "bird · vision · fortune · the long view","forgiveness · pardon · the ancestors · atonement",
+   "earth · thought · knowledge · the mind","obsidian blade · cutting · truth · healing",
+   "storm · the midwife · community · healing","sun · lord · resolution · mastery"],
+  tones:["","unity · the seed · barely begun","duality · polarity · the tension of two",
+   "movement · rhythm · action","stability · foundation · the four corners",
+   "the centre · core · empowerment","flow · family · steadiness in motion",
+   "the mystic centre · reflection · the balance point","harmony · justice · the ceremonial number",
+   "the feminine · lunar · patience · long cycles","manifestation · the human · relationship",
+   "dissolution · letting go · instability","understanding · retrospection · gathered wisdom",
+   "the summit · transcendence · maximum intensity"],
+  signDeep:[
 "Imox is the dark water everything is born from — the space before shape, before story, before you've decided what any of this means. For ceremony, this is a womb day: good for opening a container, for medicine work that wants to go straight to the body and the instinct rather than the analysis, for letting whatever surfaces surface without needing to name it yet. A cacao ceremony held on Imox can lean soft and receptive rather than intentional; a mushroom journey can go deep and formless — remind people not to grab for meaning too early. Hold the space, don't steer it.",
 "Iq' is breath moving through form — voice, spirit, the thing that animates the body and then leaves it. This is an excellent day for anything built around the breath itself: hapé, breathwork, chanting, icaros, or simply opening circle with a long exhale. Cacao opens the heart and the words come easily; medicine work tends to bring messages, downloads, things that want to be spoken or written down after. Watch for scattered energy — ground the circle before you open it, or the wind blows the whole room around.",
 "Aq'ab'al is the hour before dawn — dream, the underworld, what only shows itself in the dark. Beautiful for night ceremonies, for closed-eye journeys, for anything where you want people to stop performing and go inward. Mushroom work on this day tends toward the dreamlike and symbolic rather than the visionary-bright; cacao held at dusk or in low light opens something tender. Good day to trust a hunch about the container — timing, music, who should and shouldn't be in the room — even if you can't explain why yet.",
@@ -410,8 +455,8 @@ const SIGN_DEEP=[
 "Tijax is the obsidian blade — sharp enough to wound, precise enough to heal, depending only on the hand that holds it. Fitting for ceremonies built around cutting something away: an old story, a relationship, a habit, a version of self that's outlived its use. Mushroom and cacao work alike can bring blunt, unfiltered truth on this day — people may say or realize things they've been avoiding. Facilitators should hold extra clarity and boundaries here; this sign rewards precision, not vagueness, in how the ceremony is framed.",
 "Kawoq is the storm that clears the air — sudden, communal, and cleansing rather than simply destructive. Excellent for group ceremony specifically: cacao or medicine circles where the healing is meant to happen between people, not just within one person. Expect intensity — emotional weather moving through the room — and trust that it usually leaves things clearer than it found them. Good day for ceremonies tied to birth, new beginnings, or midwifing something new into being, literally or metaphorically. Less ideal for someone wanting a quiet solo journey.",
 "Ajpu closes the cycle as the sun at its height — mastery, resolution, a light bright enough to finally see the whole shape of what you've been through. One of the best days to close out a longer ceremonial arc: the last of a series of cacao circles, a integration ceremony after a bigger journey, any ritual meant to mark completion and claim what's been earned. Mushroom work here can deliver a strong sense of arrival or resolution rather than new material. Good day to let people speak what they've mastered or finished, out loud, in front of the group."
-];
-const TONE_DEEP=["",
+  ],
+  toneDeep:["",
 "Tone 1 is the bare seed — nothing built on it yet, just intention. Good for the very first ceremony in a series, or for setting a single clear intention at the start of the night before anything else happens. Don't expect big revelations on a tone-1 day; expect a clean, simple beginning. Keep the opening of the ceremony short and clear rather than elaborate.",
 "Tone 2 brings the tension of two — a choice, a mirror, something needing to be held next to something else. Ceremonies on this day often surface a decision someone's been avoiding, or a relationship dynamic that wants to be looked at directly. Good for partner or dyad work within a larger circle. Expect a bit more friction in the room than usual — that's the day doing its job, not a sign something's wrong.",
 "Tone 3 is the first real movement — energy wanting to go somewhere after the stillness of the first two days. Good for ceremonies with a physical or expressive component: dance, movement, voice work built into the medicine circle. If people feel restless rather than settled, give them something to move through rather than trying to calm it down.",
@@ -425,7 +470,110 @@ const TONE_DEEP=["",
 "Tone 11 shakes loose what tone 10 just solidified — deliberately destabilizing, clearing space rather than building it. Can bring an unexpectedly chaotic or exposing quality to a ceremony; that's closer to the medicine of the day than a sign it's going wrong. Good day for a purge-oriented mushroom ceremony or a hapé session meant to clear rather than settle.",
 "Tone 12 gathers what's happened and turns it into understanding — more about seeing than doing. A very good day for a closing integration circle after a longer ceremony or retreat: sharing, teaching each other what was learned, putting words to the experience. Less a day for opening new medicine work, more for making sense of what already happened.",
 "Tone 13 closes the cycle at full intensity, everything the previous twelve days were building toward, held back nothing. Powerful for the final ceremony of a series or a retreat's closing night — expect a big, sometimes overwhelming energy in the room. Make sure integration support is strong afterward; this tone gives everything, and people may need real time to land."
-];
+  ]
+},
+nl:{
+  months:["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],
+  wd:["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"],
+  zod:["Ram","Stier","Tweelingen","Kreeft","Leeuw","Maagd","Weegschaal","Schorpioen","Boogschutter","Steenbok","Waterman","Vissen"],
+  titleWord:"Calendar",
+  standfirst:"De Maya-telling van 260 dagen, de maanstand en de retrogrades — op één kolom gestapeld zodat samenlopen zichtbaar zijn in plaats van opgezocht te moeten worden. Tik op een dag voor de volledige lezing.",
+  lblFrom:"Vanaf", lblYear:"Jaar", lblSpan:"Maanden",
+  daysSuffix:"dagen",
+  compareCount:n=>n+(n===1?" dag geselecteerd":" dagen geselecteerd"),
+  clear:"Wissen", readSideBySide:"Naast elkaar lezen ✦",
+  compareModalAria:"Vergelijking van dagen", compareModalTitle:"De dagen naast elkaar lezen",
+  printSave:"Afdrukken / opslaan als PDF", closeAria:"Sluiten",
+  addToComparison:"Toevoegen aan vergelijking",
+  addDayToComparison:(d,m,y)=>`Voeg ${d} ${m} ${y} toe aan vergelijking`,
+  daySignLabel:"Het dagteken", toneLabel:n=>`De toon — ${n}`, toneWordCompare:"Toon",
+  moonLabel:"☽ Maan", sunLabel:"☉ Zon", retrogradeLabel:"Retrograde",
+  sinceNew:(age,toNext)=>`${age} dagen sinds nieuwe maan · ${toNext} dagen tot volgende nieuwe maan`,
+  litSuffix:"% verlicht",
+  noneRetro:"Geen van de vijf retrograde.",
+  noneRetroClear:"Geen van de vijf retrograde — een heldere hemel.",
+  retroIn:sign=>`retrograde in ${sign}`,
+  retroInRules:(sign,rules)=>`retrograde in ${sign} — ${rules}`,
+  legendSuffix:"retrograde",
+  legendNote:"Lintlengte = hoeveel van het jaar die planeet retrograde is.",
+  phaseNames:["Nieuwe maan","Wassende sikkel","Eerste kwartier","Wassende maan","Volle maan","Afnemende maan","Laatste kwartier","Afnemende sikkel","Donkere maan"],
+  synthWaningCompare:"een afnemende maan — de traditionele helft voor loslaten",
+  synthDarkCompare:"donkere maan — de diepste afdaling, het stilste licht",
+  synthWaxingCompare:"een wassende maan — opbouwende energie, goed geschikt om een intentie te zetten",
+  ancestralCompare:sign=>`${sign} draagt voorouderlijk en helend gewicht in de telling`,
+  synthWaningDetail:"afnemende maan — de traditionele loslaathelft van de cyclus",
+  synthDarkDetail:"de donkere maan — de diepste afdaling, het minste licht",
+  synthWaxingDetail:"wassende maan — opbouwend, beter geschikt voor integratie dan voor loslaten",
+  ancestralDetail:sign=>`${sign} draagt loslaten, voorouderlijk en helend gewicht in de telling`,
+  toneHot:n=>`toon ${n} loopt heet — krachtig, en veel om te dragen`,
+  toneGentle:n=>`toon ${n} is zacht — een rustiger container`,
+  multiRetro:n=>`${n} planeten tegelijk retrograde — een ongewoon sterke, naar binnen gekeerde signatuur`,
+  planetRules:{Mercury:"geest, spraak, het verhaal dat je erover vertelt",Venus:"waarde, relatie, wat je waardeert",
+    Mars:"drive, woede, het vermogen om terug te duwen",Jupiter:"betekenis, groei, overtuiging",Saturn:"grens, structuur, plicht, tijd"},
+  planetNames:{Mercury:"Mercurius",Venus:"Venus",Mars:"Mars",Jupiter:"Jupiter",Saturn:"Saturnus"},
+  footer:[
+   `<b>Tellingen en kanttekeningen.</b> De Maya-telling van 260 dagen gebruikt de traditionele Guatemalteekse Cholq'ij-rekening via de GMT-correlatie (584283) — de telling die nog altijd door levende dagbewaarders wordt bijgehouden. Dit is <em>niet</em> de Dreamspell-telling, die ervan afwijkt en schrikkeldagen overslaat; kies één systeem en blijf erbij, want ze zijn onderling niet consistent. Voor verdere verdieping in de Cholq'ij en de dagelijkse energieën, zie <a href="https://thefourpillars.net/category/chol-qij-the-energies-of-the-days/" style="color:var(--gold-dim)">thefourpillars.net</a>.`,
+   `De verlichting wordt berekend uit de werkelijke Zon-Maan-elongatie in plaats van geïnterpoleerd over de maancyclus, zodat kwartier- en volle-maantijdstippen binnen enkele minuten kloppen in plaats van tot wel zeventien uur af te wijken. Planeetposities gebruiken JPL's benaderende Kepler-elementen — stationdata komen binnen ongeveer een dag uit, wat prima is om een datum te kiezen maar niet geschikt is om een horoscoop te trekken. Gebruik voor een exacte horoscoop, en voor alles wat tegen een geboortehoroscoop wordt afgezet, een echte ephemeris.`,
+   `Alle tijden UTC. Zonneteken is tropisch.`
+  ],
+  signGloss:["oerwater · het onderbewuste · oorsprong","wind · adem · geest · wat doorheen beweegt",
+   "nacht · droom · het verborgene · eerste licht","rijpend zaad · overvloed · wat klaar is om geoogst te worden",
+   "slang · levenskracht die opstijgt · gerechtigheid","dood · transformatie · de voorouders · loslaten",
+   "hert · de vier windrichtingen · standvastigheid","zaad · rijping · overvloed",
+   "water · offerande · betaling · emotie","hond · loyaliteit · leiding · wet",
+   "wever · de heilige draad · maken · spel","de weg · pad · bestemming · dienstbaarheid",
+   "riet · thuis · ruggengraat · kinderen","jaguar · het aardaltaar · vrouwelijke kracht",
+   "vogel · visie · fortuin · de lange blik","vergeving · gratie · de voorouders · boetedoening",
+   "aarde · gedachte · kennis · de geest","obsidiaan mes · snijden · waarheid · genezing",
+   "storm · de vroedvrouw · gemeenschap · genezing","zon · heer · voltooiing · meesterschap"],
+  tones:["","eenheid · het zaad · nauwelijks begonnen","dualiteit · polariteit · de spanning van twee",
+   "beweging · ritme · actie","stabiliteit · fundament · de vier hoeken",
+   "het middelpunt · kern · bekrachtiging","flow · familie · standvastigheid in beweging",
+   "het mystieke midden · reflectie · het evenwichtspunt","harmonie · gerechtigheid · het ceremoniële getal",
+   "het vrouwelijke · lunair · geduld · lange cycli","manifestatie · de mens · relatie",
+   "ontbinding · loslaten · instabiliteit","begrip · terugblik · verzamelde wijsheid",
+   "de top · transcendentie · maximale intensiteit"],
+  signDeep:[
+"Imox is het donkere water waaruit alles geboren wordt — de ruimte vóór vorm, vóór verhaal, vóór je hebt besloten wat dit allemaal betekent. Voor ceremonie is dit een baarmoederdag: goed om een container te openen, voor medicijnwerk dat rechtstreeks naar het lichaam en het instinct wil gaan in plaats van naar de analyse, om te laten opkomen wat opkomt zonder dat het al benoemd hoeft te worden. Een cacaoceremonie op Imox kan zacht en ontvankelijk aanvoelen in plaats van doelgericht; een paddoreis kan diep en vormloos worden — herinner mensen eraan niet te vroeg naar betekenis te grijpen. Houd de ruimte, stuur hem niet.",
+"Iq' is adem die door vorm beweegt — stem, geest, dat wat het lichaam bezielt en het daarna weer verlaat. Dit is een uitstekende dag voor alles wat rond de adem zelf is opgebouwd: hapé, ademwerk, zang, icaros, of gewoon de kring openen met een lange uitademing. Cacao opent het hart en de woorden komen makkelijk; medicijnwerk brengt vaak boodschappen, inzichten, dingen die achteraf uitgesproken of opgeschreven willen worden. Let op verstrooide energie — aard de kring voordat je hem opent, anders waait de wind door de hele ruimte.",
+"Aq'ab'al is het uur vóór de dageraad — droom, de onderwereld, wat zich alleen in het donker laat zien. Prachtig voor nachtceremonies, voor reizen met gesloten ogen, voor alles waarbij je wilt dat mensen stoppen met presteren en naar binnen keren. Paddowerk op deze dag neigt naar het droomachtige en symbolische in plaats van het helder-visionaire; cacao gedronken bij schemering of gedimd licht opent iets teders. Goede dag om een onderbuikgevoel over de container te vertrouwen — timing, muziek, wie er wel en niet bij moet zijn — ook als je nog niet kunt uitleggen waarom.",
+"K'at is het zaad op het exacte moment dat het klaar is om geplukt te worden — rijpheid, overvloed, iets waar je al een tijd voor zorgt dat eindelijk vrucht draagt. Een sterke dag voor oogstceremonies, voor dankbaarheidswerk, voor cacaokringen die draaien om ontvangen in plaats van loslaten. Als mensen al een tijdje met een intentie zitten, is K'at een goede dag om die te laten landen en te claimen in plaats van er nog verder aan te werken. Minder geschikt voor zwaar schaduw- of reinigingswerk — deze dag wil je iets géven, niet iets van je afnemen.",
+"Kan is rauwe levenskracht die langs de ruggengraat omhoog beweegt — hitte, levendigheid, een instinct voor wat waar is en wat niet. Sterk voor activatie: kundalini-achtig ademwerk, bewegingsintensieve ceremonie, alles waarbij je het lichaam volledig aan wilt zetten in plaats van passief laten. Paddo- of cacaowerk op deze dag kan oude woede naar boven brengen of een felle helderheid over een grens — laat het bewegen in plaats van het dood te praten. Niet de zachtste dag; beter voor mensen die klaar zijn om iets intens te voelen dan voor een eerste, tedere reis.",
+"Kame is de deur waardoor een cyclus zich sluit — niet zozeer een einde, maar het loslaten dat moet gebeuren voordat er iets nieuws voor in de plaats kan komen. Een van de meest passende dagen in de hele kalender voor diepe ceremonie: rouwwerk, voorouderwerk, het loslaten van een identiteit, een relatie, een versie van jezelf die al dood is maar die je nog steeds meedraagt. Paddoceremonies op deze dag gaan vaak recht op wat er betreurd moet worden af. Houd deze dag met echte zorg — hij kan mensen flink openbreken — en zorg dat er na afloop ruimte is voor integratie, niet alleen voor de opening.",
+"Kej is het hert dat gestaag door de vier windrichtingen beweegt — geaard, alert, niet gehaast maar nooit verdwaald. Een goede dag voor ceremonies die coördinatie vragen: groepswerk, helingskringen waarin meerdere mensen elkaar dragen, alles waarbij standvastige aanwezigheid belangrijker is dan intensiteit. Cacao ondersteunt hier samenwerking en zacht lichaamsbewustzijn — goed voor somatische of bewegingsgerichte integratie achteraf. Minder een dag voor solo diepe reizen, meer een dag voor medicijn dat in gemeenschap gedragen wordt.",
+"Q'anil is een zaad dat nog rijpt, nog niet geoogst — zoetheid, plezier, kunst, de delen van de ceremonie die goed mogen voelen in plaats van zwaar. Een heerlijke dag voor cacaokringen rond vreugde, creativiteit of vruchtbaarheid in de breedste zin — nieuwe projecten, nieuwe relaties, nieuwe versies van een leven. Als een reis speels of sensueel wordt in plaats van confronterend, is dat Q'anil aan het werk; forceer het niet richting zwaarte die hij niet aanbiedt. Goede dag om een intentie te planten waarvan je bereid bent haar de tijd te geven.",
+"Toj is water dat gevoel draagt — wat stroomt, en wat verschuldigd is. Een natuurlijke dag voor ceremonies rond emotioneel loslaten of het goedmaken van dingen: excuuswerk, vergeving tussen mensen, rouw die via tranen beweegt in plaats van woorden. Cacao opent hier makkelijk het emotionele lichaam; paddoreizen kunnen oude gevoelens naar boven brengen die lang onuitgesproken zijn gebleven. Goede dag om ruimte in te bouwen voor mensen om simpelweg te huilen, of om een offerande te maken — letterlijk of symbolisch — als onderdeel van de ceremonie.",
+"Tz'i' is de loyale gids die het pad voor je uit loopt — vertrouwen, begeleiding, de wijsheid van iemand die het al heeft doorleefd. Passend voor ceremonies waarin je een gids, leraar of voorouder wilt aanroepen, of waarin de intentie draait om vertrouwen zelf — in het medicijn, in de begeleider, in een relatie. Goede dag voor een hapé-ceremonie rond helderheid en directheid in plaats van uitgestrektheid. Geen dag voor chaos of improvisatie; houd de structuur helder, dan voelen mensen zich veilig genoeg om er diep in te gaan.",
+"B'atz' is de wever aan het weefgetouw — de maker, de grappenmaker, degene die met geduldige, speelse handen ruwe draad tot patroon maakt. Een geweldige dag voor ceremonie met een echt ambachtelijk element — iets met je handen maken als onderdeel van de integratie, muziek of kunst in de kring weven. Cacao ondersteunt hier creatieve flow; paddowerk kan het gevoel naar boven brengen dat je leven iets is wat je actief weeft, in plaats van iets dat je overkomt. Houd wat lichtheid in de ruimte — dit teken houdt er niet van om te serieus genomen te worden.",
+"E is de weg onder je voeten — geen opgelegd lot, maar het pad dat je stap voor stap blijft kiezen. Uitstekend voor ceremonies gericht op levensrichting: waar loop ik naartoe, waarvoor sta ik in dienst. Cacaokringen op deze dag doen het goed met een ingebouwde loopmeditatie of eenvoudige beweging. Paddoreizen leveren hier vaak heel eenvoudige, praktische helderheid op in plaats van kosmische beelden — mensen vertrekken met een duidelijke volgende stap. Goede dag om de ceremonie af te sluiten door iedereen één concreet ding te laten benoemen dat ze anders zullen doen.",
+"Aj is het riet — rechte rug, hol genoeg om geluid te dragen, geworteld in afstamming. Passend voor ceremonies die familie, afkomst of thuis raken: ouders of kinderen eren, een familiepatroon helen, een huisaltaar bouwen. Goede dag voor een staande of rechtop zittende houdingsoefening voorafgaand aan medicijnwerk — letterlijk je ruggengraat vinden. Cacao opent hier makkelijk het hart richting familiethema's. Een stabiele, structurele dag — goed om het fundament te leggen voor een langere ceremoniereeks, niet alleen voor een eenmalige gelegenheid.",
+"I'x is de jaguar bij het aardaltaar — stille, vrouwelijke, instinctieve kracht die zichzelf niet hoeft uit te leggen. Een van de sterkste dagen voor diep sjamanistisch werk: paddoceremonies die naar instinct en lichaamswijsheid gaan in plaats van naar denken, cacao gehouden door of voor een vrouw die haar eigen autoriteit claimt, elk ritueel dat rechtstreeks het wilde of de aarde aanroept. Begeleiders doen er goed aan om op deze dag te leiden vanuit aanwezigheid in plaats van instructie — zeg minder, draag meer. Goede dag voor een buitenceremonie, als dat enigszins kan.",
+"Tz'ikin is de vogel die hoog genoeg cirkelt om het hele landschap te zien — visie, vooruitziende blik, de lange termijn. Een goede dag voor ceremonies rond planning of levensdoel: waar gaat dit allemaal naartoe, wat is het grotere patroon. Paddowerk heeft hier vaak een vogelvlucht-achtige, uitgestrekte kwaliteit — mensen melden dat ze hun leven of een situatie \"van bovenaf\" zien. Goede dag om een ceremonie af te sluiten door iedereen te laten delen wat ze nu duidelijker zien. Minder geschikt voor ceremonies die dicht bij het lichaam willen blijven — dit teken wil hoogte.",
+"Ajmaq is de oude schuld die eindelijk wordt neergelegd — vergeving, zowel gegeven als ontvangen, vrede sluiten met voorouders. Een krachtige en passende dag voor ceremonies rond vergevingswerk: wrok loslaten, iets goedmaken (ook al is het alleen innerlijk), voorouders eren die schade hebben aangericht net zo goed als degenen die gaven gaven. Zowel cacao- als paddoceremonies kunnen hier eerst zwaar worden voordat ze licht worden — waarschuw mensen dat het iets van hen kan vragen voordat het verlichting biedt. Bouw echte integratietijd in; dit thema kan dagen achteraf nog met mensen blijven zitten.",
+"No'j is geaarde gedachte — kennis die voortkomt uit aandacht voor de aarde en het lichaam, niet uit abstractie. Goed voor ceremonies waarbij je inzicht wilt dat mensen achteraf ook echt kunnen gebruiken: studiekringen met cacao, integratiesessies na een grotere reis, elk ritueel dat inzicht in een plan wil omzetten. Paddowerk is hier ongewoon helder en goed onder woorden te brengen — mensen onthouden het goed en kunnen er achteraf over praten zonder de draad kwijt te raken. Een aardende, praktische dag binnen verder mystiek werk.",
+"Tijax is het obsidiaan mes — scherp genoeg om te verwonden, precies genoeg om te genezen, afhankelijk van de hand die het vasthoudt. Passend voor ceremonies rond het wegsnijden van iets: een oud verhaal, een relatie, een gewoonte, een versie van jezelf die is uitgediend. Zowel paddo- als cacaowerk kan op deze dag botte, ongefilterde waarheid naar boven brengen — mensen kunnen dingen zeggen of beseffen die ze hebben vermeden. Begeleiders doen er goed aan hier extra helderheid en grenzen te bewaken; dit teken beloont precisie, geen vaagheid, in hoe de ceremonie wordt neergezet.",
+"Kawoq is de storm die de lucht klaart — plotseling, gemeenschappelijk, en reinigend eerder dan puur destructief. Bij uitstek uitstekend voor groepsceremonie: cacao- of medicijnkringen waarin de heling tussen mensen plaatsvindt, niet alleen binnen één persoon. Verwacht intensiteit — emotioneel weer dat door de ruimte trekt — en vertrouw erop dat het de dingen meestal helderder achterlaat dan het ze aantrof. Goede dag voor ceremonies rond geboorte, nieuwe beginnen, of het ter wereld helpen van iets nieuws, letterlijk of figuurlijk. Minder ideaal voor iemand die een stille solo-reis zoekt.",
+"Ajpu sluit de cyclus af als de zon op haar hoogtepunt — meesterschap, afronding, een licht helder genoeg om eindelijk de hele vorm te zien van wat je hebt doorgemaakt. Een van de beste dagen om een langere ceremoniële boog af te sluiten: de laatste van een reeks cacaokringen, een integratieceremonie na een grotere reis, elk ritueel dat voltooiing wil markeren en claimen wat verdiend is. Paddowerk kan hier een sterk gevoel van aankomst of afronding geven in plaats van nieuw materiaal. Goede dag om mensen hardop, voor de groep, te laten uitspreken wat ze hebben gemeesterd of afgerond."
+  ],
+  toneDeep:["",
+"Toon 1 is het kale zaad — er is nog niets op gebouwd, alleen intentie. Goed voor de allereerste ceremonie in een reeks, of om aan het begin van de avond één heldere intentie te zetten voordat er verder iets gebeurt. Verwacht geen grote openbaringen op een toon-1-dag; verwacht een schoon, eenvoudig begin. Houd de opening van de ceremonie kort en helder in plaats van uitgebreid.",
+"Toon 2 brengt de spanning van twee — een keuze, een spiegel, iets dat naast iets anders gehouden moet worden. Ceremonies op deze dag brengen vaak een beslissing naar boven die iemand heeft vermeden, of een relatiedynamiek die rechtstreeks bekeken wil worden. Goed voor partner- of tweetalwerk binnen een grotere kring. Verwacht wat meer wrijving in de ruimte dan gebruikelijk — dat is de dag die zijn werk doet, geen teken dat er iets mis is.",
+"Toon 3 is de eerste echte beweging — energie die ergens naartoe wil na de stilte van de eerste twee dagen. Goed voor ceremonies met een fysieke of expressieve component: dans, beweging, stemwerk ingebouwd in de medicijnkring. Als mensen onrustig aanvoelen in plaats van kalm, geef ze dan iets om doorheen te bewegen in plaats van het te proberen te sussen.",
+"Toon 4 is de vier hoeken — structuur, fundament, de grond waarop een ceremonie daadwerkelijk staat. Een sterke dag om formeel een altaar op te zetten, afspraken vast te leggen, of een langere ceremoniële container te openen die toekomstige sessies zal dragen. Goed voor hapé-werk gericht op aarding en aanwezigheid. Minder geschikt voor losse, ongestructureerde bijeenkomsten — deze toon wil vorm.",
+"Toon 5 is de opwelling in het centrum — kracht, zelfbezit, het moment waarop dingen ophouden voorlopig te zijn. Een krachtige dag voor dieper paddo- of cacaowerk waarbij de intentie echte transformatie is, niet alleen een zachte avond. Bewaak als begeleider sterke grenzen; deze toon kan doorslaan naar te veel als niets het bevat. Een goede dag, geen zachte.",
+"Toon 6 herstelt het ritme na de intensiteit van toon 5 — flow, familie, dingen die samen bewegen zonder kracht. Uitstekend specifiek voor groeps- en gemeenschapsceremonies: cacaokringen bedoeld om een groep te binden, werk in de trant van familieopstellingen, alles wat relationeel is. Goede dag voor een ceremonie die meer over verbinding gaat dan over confrontatie.",
+"Toon 7 zit precies in het midden — een scharnier tussen de duw naar buiten en de trek naar binnen. Goed voor een integratieceremonie halverwege een reeks, of om bewust een pauze in te bouwen halverwege een langere avond: een moment van stilte, een check-in, voordat je verdergaat. Verwacht op deze dag minder antwoorden dan goede vragen.",
+"Toon 8 herstelt evenwicht en rechtvaardigheid na het middelpunt — het meest klassiek \"ceremoniële\" van de getallen. Een sterke dag voor elk formeel ritueel: een verbintenis van intenties, een overgangsritueel, een hoofdstuk fatsoenlijk afsluiten in plaats van het gewoon te laten wegebben. Goed om iets tussen mensen op te lossen als onderdeel van de ceremonie zelf.",
+"Toon 9 vertraagt alles tot het tempo van een zwangerschap — geduld, incubatie, iets dat nog niet klaar is om geboren te worden. Goed om een intentie te planten waarvan je weet dat die maanden nodig heeft, geen avond, om tot bloei te komen. Ontmoedig mensen om directe helderheid te verwachten op deze dag; kader de ceremonie als het begin van een proces in plaats van het geheel.",
+"Toon 10 is waar iets eindelijk echt en telbaar wordt — een goede dag om te oogsten waar eerdere ceremonies in een reeks naartoe hebben gewerkt. Goed voor een integratiekring rond \"wat heb ik nu eigenlijk geleerd\", of voor een cacaoceremonie waarin mensen zich aan één concrete actie verbinden. Minder geschikt om compleet nieuw innerlijk terrein te openen.",
+"Toon 11 schudt los wat toon 10 net heeft verstevigd — bewust destabiliserend, het maakt ruimte in plaats van te bouwen. Kan een onverwacht chaotische of ontblotende kwaliteit aan een ceremonie geven; dat past eerder bij het medicijn van de dag dan dat het een teken is dat het misgaat. Goede dag voor een reinigingsgerichte paddoceremonie of een hapé-sessie bedoeld om te ontladen in plaats van te settelen.",
+"Toon 12 verzamelt wat er is gebeurd en verandert het in begrip — meer over zien dan over doen. Een heel goede dag voor een afsluitende integratiekring na een langere ceremonie of retraite: delen, elkaar leren wat er geleerd is, woorden geven aan de ervaring. Minder een dag om nieuw medicijnwerk te openen, meer om betekenis te geven aan wat al is gebeurd.",
+"Toon 13 sluit de cyclus af op volle intensiteit, alles waar de voorgaande twaalf dagen naartoe hebben gewerkt, niets achtergehouden. Krachtig voor de laatste ceremonie van een reeks of de slotavond van een retraite — verwacht een grote, soms overweldigende energie in de ruimte. Zorg dat de integratieondersteuning achteraf sterk is; deze toon geeft alles, en mensen hebben mogelijk echt tijd nodig om te landen."
+  ]
+}
+};
+
+function S(){return I18N[LANG];}
 
 function tzolkin(jdn){
   return {num:((jdn-584283+3)%13)+1, i:(jdn-584283+19)%20};
@@ -472,15 +620,16 @@ function lunation(jd){
   return{frac:elong/360,elong,illum:(1-Math.cos(elong*D2R))/2,age:jd-prev,toNext:next-jd};
 }
 function phaseName(f){
-  if(f<.02||f>.98)return"New moon";
-  if(f<.23)return"Waxing crescent";
-  if(f<.27)return"First quarter";
-  if(f<.48)return"Waxing gibbous";
-  if(f<.52)return"Full moon";
-  if(f<.73)return"Waning gibbous";
-  if(f<.77)return"Last quarter";
-  if(f<.96)return"Waning crescent";
-  return"Dark moon";
+  const p=S().phaseNames;
+  if(f<.02||f>.98)return p[0];
+  if(f<.23)return p[1];
+  if(f<.27)return p[2];
+  if(f<.48)return p[3];
+  if(f<.52)return p[4];
+  if(f<.73)return p[5];
+  if(f<.77)return p[6];
+  if(f<.96)return p[7];
+  return p[8];
 }
 function moonSVG(frac,illum,size){
   const r=size/2;
@@ -496,15 +645,15 @@ function moonSVG(frac,illum,size){
 }
 
 /* ---------- sun ---------- */
-const ZOD=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 const ZODGLYPH=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
 function sunLon(jd){
   const n=jd-2451545.0;
   const L=n360(280.460+0.9856474*n),g=n360(357.528+0.9856003*n)*D2R;
   return n360(L+1.915*Math.sin(g)+0.020*Math.sin(2*g));
 }
-const signOf=lon=>ZOD[Math.floor(n360(lon)/30)];
+const zodIdx=lon=>Math.floor(n360(lon)/30);
 const degIn=lon=>n360(lon)%30;
+function signData(i){return [SIGN_NAMES[i][0],SIGN_NAMES[i][1],S().signGloss[i]];}
 
 /* ---------- planets ---------- */
 const EL={
@@ -541,11 +690,11 @@ function isRetro(name,jd){
 }
 
 const PLANETS=[
- {n:"Mercury",ab:"ME",g:"☿",c:"#8FB8D8",rules:"mind, speech, the story you tell about it"},
- {n:"Venus",ab:"VE",g:"♀",c:"#C0546A",rules:"worth, relationship, what you value"},
- {n:"Mars",ab:"MA",g:"♂",c:"#C77B4A",rules:"drive, anger, the capacity to push back"},
- {n:"Jupiter",ab:"JU",g:"♃",c:"#7B8FBF",rules:"meaning, growth, belief"},
- {n:"Saturn",ab:"SA",g:"♄",c:"#D8B673",rules:"limit, structure, duty, time"}
+ {n:"Mercury",ab:"ME",g:"☿",c:"#8FB8D8"},
+ {n:"Venus",ab:"VE",g:"♀",c:"#C0546A"},
+ {n:"Mars",ab:"MA",g:"♂",c:"#C77B4A"},
+ {n:"Jupiter",ab:"JU",g:"♃",c:"#7B8FBF"},
+ {n:"Saturn",ab:"SA",g:"♄",c:"#D8B673"}
 ];
 
 /* ---------- comparison ---------- */
@@ -573,47 +722,49 @@ function updateCompareBar(){
   const n=pickedDates.size;
   if(n===0){bar.classList.remove("show");return;}
   bar.classList.add("show");
-  document.getElementById("compareCount").textContent=n+(n===1?" day selected":" days selected");
+  document.getElementById("compareCount").textContent=S().compareCount(n);
 }
 
 function compareCardHTML(y,m,d){
+  const s=S();
   const jd=toJD(y,m+1,d), jdn=Math.floor(jd+0.5);
-  const t=tzolkin(jdn), sg=SIGNS[t.i];
+  const t=tzolkin(jdn), sg=signData(t.i);
   const L=lunation(jd), sl=sunLon(jd);
   const dow=new Date(Date.UTC(y,m,d)).getUTCDay();
   const rx=PLANETS.filter(p=>isRetro(p.n,jd));
   const rxHTML=rx.length
-    ? rx.map(p=>`<div><b>${p.g} ${p.n}</b> retrograde in ${signOf(geoLon(p.n,jd))}</div>`).join("")
-    : `<div>None of the five in retrograde — a clear sky.</div>`;
+    ? rx.map(p=>`<div><b>${p.g} ${s.planetNames[p.n]}</b> ${s.retroIn(s.zod[zodIdx(geoLon(p.n,jd))])}</div>`).join("")
+    : `<div>${s.noneRetroClear}</div>`;
 
   let synth=[];
-  if(L.frac>.55&&L.frac<.97)synth.push("a waning moon — the traditional half for release and letting go");
-  if(L.frac>=.97||L.frac<.03)synth.push("dark of the moon — deepest descent, quietest light");
-  if(L.frac>.03&&L.frac<.45)synth.push("a waxing moon — building energy, well suited to setting intention");
-  if([5,15,18,8].includes(t.i))synth.push(`${sg[0]} carries ancestral and healing weight in the count`);
-  if(t.num>=11)synth.push(`tone ${t.num} runs hot — potent, and a lot to hold`);
-  if(t.num<=3)synth.push(`tone ${t.num} is gentle — a quieter container`);
-  if(rx.length>=2)synth.push(`${rx.length} planets retrograde at once — an unusually strong turn-inward signature`);
+  if(L.frac>.55&&L.frac<.97)synth.push(s.synthWaningCompare);
+  if(L.frac>=.97||L.frac<.03)synth.push(s.synthDarkCompare);
+  if(L.frac>.03&&L.frac<.45)synth.push(s.synthWaxingCompare);
+  if([5,15,18,8].includes(t.i))synth.push(s.ancestralCompare(sg[0]));
+  if(t.num>=11)synth.push(s.toneHot(t.num));
+  if(t.num<=3)synth.push(s.toneGentle(t.num));
+  if(rx.length>=2)synth.push(s.multiRetro(rx.length));
 
+  const sunIdx=zodIdx(sl);
   return `
     <div class="compare-card">
-      <div class="cc-date">${WD[dow]}<b>${d} ${MONTHS[m]} ${y}</b></div>
-      <div class="cc-moon">${moonSVG(L.frac,L.illum,44)}<div>${phaseName(L.frac)}<br><span class="q">${(L.illum*100).toFixed(0)}% lit</span></div></div>
+      <div class="cc-date">${s.wd[dow]}<b>${d} ${s.months[m]} ${y}</b></div>
+      <div class="cc-moon">${moonSVG(L.frac,L.illum,44)}<div>${phaseName(L.frac)}<br><span class="q">${(L.illum*100).toFixed(0)}${s.litSuffix}</span></div></div>
       <div class="cc-block">
         <div class="cc-label">${t.num} ${sg[0]} <span class="q">/ ${sg[1]}</span></div>
         <p>${sg[2]}</p>
-        <p class="cc-deep">${SIGN_DEEP[t.i]}</p>
+        <p class="cc-deep">${s.signDeep[t.i]}</p>
       </div>
       <div class="cc-block">
-        <div class="cc-label">Tone ${t.num}</div>
-        <p>${TONES[t.num]}</p>
+        <div class="cc-label">${s.toneWordCompare} ${t.num}</div>
+        <p>${s.tones[t.num]}</p>
       </div>
       <div class="cc-block">
-        <div class="cc-label">☉ Sun</div>
-        <p>${degIn(sl).toFixed(1)}° ${signOf(sl)} ${ZODGLYPH[ZOD.indexOf(signOf(sl))]}</p>
+        <div class="cc-label">${s.sunLabel}</div>
+        <p>${degIn(sl).toFixed(1)}° ${s.zod[sunIdx]} ${ZODGLYPH[sunIdx]}</p>
       </div>
       <div class="cc-block">
-        <div class="cc-label">Retrograde</div>
+        <div class="cc-label">${s.retrogradeLabel}</div>
         <div class="cc-rx">${rxHTML}</div>
       </div>
       ${synth.length?`<div class="cc-synth">${synth.join(" · ")}.</div>`:""}
@@ -636,6 +787,7 @@ function closeCompareModal(){
 const ROW_H=29;
 
 function build(){
+  const L10=S();
   const y0=parseInt(document.getElementById("yr").value,10);
   const m0=parseInt(document.getElementById("mo").value,10);
   const span=parseInt(document.getElementById("span").value,10);
@@ -649,7 +801,7 @@ function build(){
 
     const h=document.createElement("div");
     h.className="monthhead";
-    h.innerHTML=`${MONTHS[m]} ${y}<span>${days} days</span>`;
+    h.innerHTML=`${L10.months[m]} ${y}<span>${days} ${L10.daysSuffix}</span>`;
     out.appendChild(h);
 
     const strip=document.createElement("div");
@@ -671,7 +823,7 @@ function build(){
 
     for(let d=1;d<=days;d++){
       const jd=toJD(y,m+1,d), jdn=Math.floor(jd+0.5);
-      const t=tzolkin(jdn), sg=SIGNS[t.i];
+      const t=tzolkin(jdn), sg=signData(t.i);
       const L=lunation(jd), sl=sunLon(jd);
       const dow=new Date(Date.UTC(y,m,d)).getUTCDay();
 
@@ -684,9 +836,9 @@ function build(){
       row.setAttribute("tabindex","0");
       row.setAttribute("aria-expanded","false");
       row.innerHTML=`
-        <button type="button" class="pick${isPicked?" picked":""}" data-key="${key}" aria-pressed="${isPicked}" title="Add to comparison" aria-label="Add ${d} ${MONTHS[m]} ${y} to comparison">${isPicked?"★":"☆"}</button>
+        <button type="button" class="pick${isPicked?" picked":""}" data-key="${key}" aria-pressed="${isPicked}" title="${L10.addToComparison}" aria-label="${L10.addDayToComparison(d,L10.months[m],y)}">${isPicked?"★":"☆"}</button>
         ${moonSVG(L.frac,L.illum,17)}
-        <span class="date"><b>${String(d).padStart(2,"0")}</b> ${WD[dow].slice(0,3)}</span>
+        <span class="date"><b>${String(d).padStart(2,"0")}</b> ${L10.wd[dow].slice(0,3)}</span>
         <span class="tz">
           <span class="tznum">${t.num}</span>
           <span class="tzsign">${sg[0]}</span>
@@ -732,7 +884,7 @@ function build(){
         el.style.left=(r.pi*14)+"px";
         el.style.height=Math.max(6,(last.bottom-first.top))+"px";
         el.style.top="0";
-        el.title=`${r.p.n} retrograde`;
+        el.title=`${L10.planetNames[r.p.n]} ${L10.legendSuffix}`;
         el.innerHTML=`<span class="ribbon-label">${r.p.ab}</span>`;
         lane.appendChild(el);
       });
@@ -741,66 +893,111 @@ function build(){
 }
 
 function detailHTML(y,m,d,jd,t,sg,L,sl){
+  const s=S();
   const dow=new Date(Date.UTC(y,m,d)).getUTCDay();
   const rx=PLANETS.filter(p=>isRetro(p.n,jd));
   const rxHTML=rx.length
-    ? rx.map(p=>`<div><b>${p.g} ${p.n}</b> retrograde in ${signOf(geoLon(p.n,jd))} — ${p.rules}</div>`).join("")
-    : `<div>None of the five in retrograde.</div>`;
+    ? rx.map(p=>`<div><b>${p.g} ${s.planetNames[p.n]}</b> ${s.retroInRules(s.zod[zodIdx(geoLon(p.n,jd))],s.planetRules[p.n])}</div>`).join("")
+    : `<div>${s.noneRetro}</div>`;
 
   let synth=[];
-  if(L.frac>.55&&L.frac<.97)synth.push("waning moon — the traditional release half of the cycle");
-  if(L.frac>=.97||L.frac<.03)synth.push("the dark of the moon — deepest descent, least light");
-  if(L.frac>.03&&L.frac<.45)synth.push("waxing moon — building, better suited to integration than to release");
-  if([5,15,18,8].includes(t.i))synth.push(`${sg[0]} carries release, ancestral and healing weight in the count`);
-  if(t.num>=11)synth.push(`tone ${t.num} runs hot — potent, and a lot to hold`);
-  if(t.num<=3)synth.push(`tone ${t.num} is gentle — a quieter container`);
-  if(rx.length>=2)synth.push(`${rx.length} planets retrograde at once — an unusually strong turn-inward signature`);
+  if(L.frac>.55&&L.frac<.97)synth.push(s.synthWaningDetail);
+  if(L.frac>=.97||L.frac<.03)synth.push(s.synthDarkDetail);
+  if(L.frac>.03&&L.frac<.45)synth.push(s.synthWaxingDetail);
+  if([5,15,18,8].includes(t.i))synth.push(s.ancestralDetail(sg[0]));
+  if(t.num>=11)synth.push(s.toneHot(t.num));
+  if(t.num<=3)synth.push(s.toneGentle(t.num));
+  if(rx.length>=2)synth.push(s.multiRetro(rx.length));
 
+  const sunIdx=zodIdx(sl);
   return `
     <h3>${t.num} ${sg[0]} <span style="color:var(--dim);font-size:.72rem;font-family:'IBM Plex Mono',monospace">/ ${sg[1]}</span></h3>
-    <div class="sub">${WD[dow]} ${d} ${MONTHS[m]} ${y}</div>
+    <div class="sub">${s.wd[dow]} ${d} ${s.months[m]} ${y}</div>
     <div class="dgrid">
       <div class="dblock">
-        <div class="dlabel">The day sign</div>
+        <div class="dlabel">${s.daySignLabel}</div>
         <p>${sg[2]}</p>
-        <details><summary></summary><p>${SIGN_DEEP[t.i]}</p></details>
+        <details><summary></summary><p>${s.signDeep[t.i]}</p></details>
       </div>
       <div class="dblock">
-        <div class="dlabel">The tone — ${t.num}</div>
-        <p>${TONES[t.num]}</p>
-        <details><summary></summary><p>${TONE_DEEP[t.num]}</p></details>
+        <div class="dlabel">${s.toneLabel(t.num)}</div>
+        <p>${s.tones[t.num]}</p>
+        <details><summary></summary><p>${s.toneDeep[t.num]}</p></details>
       </div>
       <div class="dblock">
-        <div class="dlabel">☽ Moon</div>
-        <p>${phaseName(L.frac)} · ${(L.illum*100).toFixed(0)}% lit<br>
-        <span class="q">${L.age.toFixed(1)} days since new · ${L.toNext.toFixed(1)} days to next new</span></p>
+        <div class="dlabel">${s.moonLabel}</div>
+        <p>${phaseName(L.frac)} · ${(L.illum*100).toFixed(0)}${s.litSuffix}<br>
+        <span class="q">${s.sinceNew(L.age.toFixed(1),L.toNext.toFixed(1))}</span></p>
       </div>
       <div class="dblock">
-        <div class="dlabel">☉ Sun</div>
-        <p>${degIn(sl).toFixed(1)}° ${signOf(sl)} ${ZODGLYPH[ZOD.indexOf(signOf(sl))]}</p>
+        <div class="dlabel">${s.sunLabel}</div>
+        <p>${degIn(sl).toFixed(1)}° ${s.zod[sunIdx]} ${ZODGLYPH[sunIdx]}</p>
       </div>
       <div class="dblock" style="grid-column:1/-1">
-        <div class="dlabel">Retrograde</div>
+        <div class="dlabel">${s.retrogradeLabel}</div>
         <div class="rxlist">${rxHTML}</div>
       </div>
     </div>
     ${synth.length?`<div class="synth">${synth.join(" · ")}.</div>`:""}`;
 }
 
-/* ---------- legend ---------- */
-document.getElementById("legend").innerHTML =
-  PLANETS.map(p=>`<span class="key"><span class="swatch" style="background:${p.c};color:${p.c}"></span>${p.g} ${p.n} retrograde</span>`).join("")
-  + `<span class="key" style="color:var(--dim)">Ribbon length = how much of the year that planet spends retrograde.</span>`;
+/* ---------- legend & footer ---------- */
+function renderLegend(){
+  const s=S();
+  document.getElementById("legend").innerHTML =
+    PLANETS.map(p=>`<span class="key"><span class="swatch" style="background:${p.c};color:${p.c}"></span>${p.g} ${s.planetNames[p.n]} ${s.legendSuffix}</span>`).join("")
+    + `<span class="key" style="color:var(--dim)">${s.legendNote}</span>`;
+}
+function renderFooter(){
+  const s=S();
+  document.getElementById("footer").innerHTML =
+    s.footer.map((p,i)=>`<p${i>0?' style="margin-top:.7rem"':""}>${p}</p>`).join("");
+}
+
+/* ---------- month select ---------- */
+function rebuildMonthSelect(preserve){
+  const s=S();
+  const sel=document.getElementById("mo");
+  const cur=preserve?sel.value:null;
+  sel.innerHTML="";
+  s.months.forEach((n,i)=>{
+    const o=document.createElement("option");
+    o.value=i; o.textContent=n;
+    sel.appendChild(o);
+  });
+  if(cur!==null&&cur!=="")sel.value=cur;
+}
+
+/* ---------- static text / language switching ---------- */
+function applyStaticText(){
+  const s=S();
+  document.documentElement.lang=LANG;
+  document.body.classList.toggle("lang-en",LANG==="en");
+  document.body.classList.toggle("lang-nl",LANG==="nl");
+  document.getElementById("titleWord").textContent=s.titleWord;
+  document.getElementById("standfirst").textContent=s.standfirst;
+  document.getElementById("lblFrom").textContent=s.lblFrom;
+  document.getElementById("lblYear").textContent=s.lblYear;
+  document.getElementById("lblSpan").textContent=s.lblSpan;
+  document.getElementById("langToggle").textContent=LANG==="en"?"NL":"EN";
+  document.getElementById("compareClear").textContent=s.clear;
+  document.getElementById("compareOpen").textContent=s.readSideBySide;
+  document.getElementById("compareModal").setAttribute("aria-label",s.compareModalAria);
+  document.getElementById("compareModalTitle").textContent=s.compareModalTitle;
+  document.getElementById("comparePrint").textContent=s.printSave;
+  document.getElementById("compareClose").setAttribute("aria-label",s.closeAria);
+  rebuildMonthSelect(true);
+  renderLegend();
+  renderFooter();
+  updateCompareBar();
+}
 
 /* ---------- init ---------- */
-const moSel=document.getElementById("mo");
 const today=new Date();
-MONTHS.forEach((n,i)=>{
-  const o=document.createElement("option");
-  o.value=i; o.textContent=n; if(i===today.getMonth())o.selected=true;
-  moSel.appendChild(o);
-});
+rebuildMonthSelect(false);
+document.getElementById("mo").value=today.getMonth();
 document.getElementById("yr").value=today.getFullYear();
+applyStaticText();
 ["mo","yr","span"].forEach(id=>document.getElementById(id).addEventListener("change",build));
 build();
 window.addEventListener("resize",()=>{clearTimeout(window._t);window._t=setTimeout(build,200);});
@@ -818,6 +1015,12 @@ document.getElementById("compareModal").addEventListener("click",(e)=>{
 });
 document.addEventListener("keydown",(e)=>{
   if(e.key==="Escape"&&document.getElementById("compareModal").classList.contains("open"))closeCompareModal();
+});
+document.getElementById("langToggle").addEventListener("click",()=>{
+  LANG=LANG==="en"?"nl":"en";
+  localStorage.setItem("confluence-lang",LANG);
+  applyStaticText();
+  build();
 });
 </script>
 </body>
