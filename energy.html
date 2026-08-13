@@ -3,25 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three Counts — an almanac for choosing days</title>
+<title>Ceremony Check — an almanac for choosing days</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#14161F;
-  --raised:#1B1E28;
-  --line:#282C38;
-  --maya:#5FA8C4;
+  --ground:#12101C;
+  --raised:#1C1830;
+  --line:#332C4E;
+  --maya:#8FB8D8;
   --cochineal:#C0546A;
-  --bone:#E8E3D9;
-  --muted:#757C8C;
-  --dim:#4A5060;
+  --gold:#D8B673;
+  --gold-dim:#8A733F;
+  --bone:#EAE3D4;
+  --muted:#8A83A0;
+  --dim:#585070;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  background:var(--ground);
+  background:
+    radial-gradient(1px 1px at 8% 12%, rgba(216,182,115,.55) 0, transparent 55%),
+    radial-gradient(1px 1px at 22% 68%, rgba(234,227,212,.4) 0, transparent 55%),
+    radial-gradient(1.5px 1.5px at 41% 24%, rgba(216,182,115,.4) 0, transparent 55%),
+    radial-gradient(1px 1px at 63% 82%, rgba(234,227,212,.35) 0, transparent 55%),
+    radial-gradient(1.5px 1.5px at 77% 15%, rgba(216,182,115,.5) 0, transparent 55%),
+    radial-gradient(1px 1px at 91% 55%, rgba(234,227,212,.4) 0, transparent 55%),
+    radial-gradient(1px 1px at 33% 91%, rgba(216,182,115,.35) 0, transparent 55%),
+    radial-gradient(1px 1px at 55% 5%, rgba(234,227,212,.3) 0, transparent 55%),
+    radial-gradient(1200px 700px at 50% -10%, rgba(89,58,120,.35), transparent 60%),
+    var(--ground);
+  background-attachment:fixed;
   color:var(--bone);
   font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   font-size:14px;
@@ -31,50 +44,70 @@ body{
 
 /* ---------- header ---------- */
 header{
-  border-bottom:1px solid var(--line);
-  padding:2.5rem 1.25rem 1.5rem;
+  position:relative;
+  border-bottom:1px solid var(--gold-dim);
+  padding:2.5rem 1.25rem 1.6rem;
   max-width:940px;margin:0 auto;
+  text-align:center;
+}
+.ornament{
+  color:var(--gold);
+  letter-spacing:.6em;
+  font-size:.75rem;
+  margin-bottom:1.1rem;
+  opacity:.85;
 }
 h1{
   font-family:Fraunces,Georgia,serif;
   font-weight:300;
-  font-size:clamp(2.1rem,7vw,3.4rem);
-  line-height:1.02;
-  letter-spacing:-.02em;
+  font-size:clamp(2rem,6.4vw,3.1rem);
+  line-height:1.05;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  background:linear-gradient(120deg,var(--gold) 0%,var(--bone) 45%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 28px rgba(216,182,115,.25);
 }
-h1 em{font-style:italic;color:var(--maya)}
+h1 em{font-style:normal;color:var(--maya);-webkit-text-fill-color:var(--maya)}
 .standfirst{
-  color:var(--muted);max-width:46ch;margin-top:.9rem;font-size:.82rem;line-height:1.65;
+  color:var(--muted);max-width:46ch;margin:1rem auto 0;font-size:.82rem;line-height:1.65;
+}
+.zodiac-belt{
+  margin-top:1.3rem;font-size:.95rem;letter-spacing:.7em;color:var(--gold-dim);
+  padding-left:.7em;
 }
 
 /* ---------- controls ---------- */
 .controls{
   max-width:940px;margin:0 auto;padding:1.25rem;
   display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--gold-dim);
 }
-label{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+label{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.35rem}
 select,input{
   background:var(--raised);color:var(--bone);border:1px solid var(--line);
   font-family:inherit;font-size:.85rem;padding:.5rem .6rem;border-radius:2px;
 }
-select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid var(--maya);outline-offset:2px}
+select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* ---------- legend ---------- */
 .legend{
   max-width:940px;margin:0 auto;padding:.9rem 1.25rem;
   display:flex;flex-wrap:wrap;gap:1rem;font-size:.66rem;color:var(--muted);
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--gold-dim);
 }
 .key{display:flex;align-items:center;gap:.4rem}
-.swatch{width:10px;height:10px;border-radius:1px;flex:none}
+.swatch{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 6px currentColor}
 
 /* ---------- almanac ---------- */
 .almanac{max-width:940px;margin:0 auto;padding:0 1.25rem}
 .monthhead{
   font-family:Fraunces,Georgia,serif;font-size:1.4rem;font-weight:500;
-  padding:2rem 0 .6rem;border-bottom:1px solid var(--line);letter-spacing:-.01em;
+  padding:2rem 0 .6rem;border-bottom:1px solid var(--gold-dim);letter-spacing:.02em;
+  color:var(--gold);
+  display:flex;align-items:baseline;gap:.5rem;
 }
+.monthhead::before{content:"✦";font-size:.9rem;color:var(--gold-dim)}
 .monthhead span{font-family:"IBM Plex Mono",monospace;font-size:.65rem;color:var(--dim);letter-spacing:.16em;margin-left:.6rem;text-transform:uppercase}
 
 .strip{position:relative}
@@ -92,15 +125,16 @@ select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid va
 }
 .row:hover{background:var(--raised)}
 .row[aria-expanded="true"]{background:var(--raised)}
-.row.weekend .date{color:var(--bone)}
+.row.weekend .date{color:var(--gold)}
 .date{color:var(--muted);font-size:.75rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .date b{font-weight:600;color:inherit}
 .tz{font-size:.82rem;display:flex;align-items:baseline;gap:.45rem;min-width:0}
 .tznum{
-  font-weight:600;color:var(--maya);font-variant-numeric:tabular-nums;
+  font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums;
   min-width:1.4em;text-align:right;flex:none;
+  text-shadow:0 0 10px rgba(216,182,115,.35);
 }
-.tzsign{font-family:Fraunces,Georgia,serif;font-size:1rem;font-weight:500;letter-spacing:.01em}
+.tzsign{font-family:Fraunces,Georgia,serif;font-size:1rem;font-weight:500;letter-spacing:.01em;color:var(--bone)}
 .tzgloss{color:var(--dim);font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .moon{flex:none}
 
@@ -118,33 +152,44 @@ select:focus-visible,input:focus-visible,.row:focus-visible{outline:2px solid va
 .detail{
   grid-column:1/-1;
   padding:1rem 0 1.4rem;
-  border-top:1px solid var(--line);
+  border-top:1px solid var(--gold-dim);
   margin-top:.4rem;
   display:none;
 }
 .detail.open{display:block}
 .detail h3{
   font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.55rem;
-  letter-spacing:-.01em;margin-bottom:.15rem;
+  letter-spacing:-.01em;margin-bottom:.15rem;color:var(--gold);
 }
 .detail .sub{color:var(--dim);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem 1.6rem}
-.dblock .dlabel{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.3rem}
+.dblock .dlabel{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.3rem}
 .dblock p{font-size:.78rem;line-height:1.6;color:var(--bone)}
 .dblock p .q{color:var(--muted)}
+.dblock details{margin-top:.45rem}
+.dblock summary{
+  cursor:pointer;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--dim);list-style:none;user-select:none;
+}
+.dblock summary::-webkit-details-marker{display:none}
+.dblock summary::before{content:"+ more";}
+.dblock details[open] summary::before{content:"– less";}
+.dblock summary:hover{color:var(--gold)}
+.dblock details p{margin-top:.5rem;font-size:.76rem;line-height:1.7;color:var(--muted)}
 .rxlist{margin-top:.3rem}
 .rxlist div{font-size:.75rem;padding:.15rem 0;color:var(--muted)}
 .rxlist b{color:var(--bone);font-weight:500}
 .synth{
-  margin-top:1.1rem;padding:.8rem .9rem;border-left:2px solid var(--maya);
-  background:rgba(95,168,196,.06);font-size:.78rem;line-height:1.65;color:var(--bone);
+  margin-top:1.1rem;padding:.8rem .9rem;border-left:2px solid var(--gold);
+  background:rgba(216,182,115,.07);font-size:.78rem;line-height:1.65;color:var(--bone);
 }
+.synth::before{content:"✧ ";color:var(--gold)}
 
 footer{
-  max-width:940px;margin:3rem auto 0;padding:1.5rem 1.25rem;border-top:1px solid var(--line);
+  max-width:940px;margin:3rem auto 0;padding:1.5rem 1.25rem;border-top:1px solid var(--gold-dim);
   color:var(--dim);font-size:.68rem;line-height:1.75;
 }
-footer b{color:var(--muted);font-weight:500}
+footer b{color:var(--gold-dim);font-weight:500}
 
 @media (max-width:560px){
   .row{grid-template-columns:22px 52px 1fr 74px;gap:.4rem}
@@ -158,8 +203,10 @@ footer b{color:var(--muted);font-weight:500}
 <body>
 
 <header>
-  <h1>Three <em>Counts</em></h1>
+  <div class="ornament">✦ ✧ ☾ ✧ ✦</div>
+  <h1>Ceremony <em>Check</em></h1>
   <p class="standfirst">The 260-day count, the lunation, and the retrogrades — stacked on one column so convergences are visible rather than hunted for. Tap any day for its full reading.</p>
+  <div class="zodiac-belt">♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓</div>
 </header>
 
 <div class="controls">
@@ -231,6 +278,44 @@ const TONES=["","unity · the seed · barely begun","duality · polarity · the 
  "dissolution · letting go · instability","understanding · retrospection · gathered wisdom",
  "the summit · transcendence · maximum intensity"];
 
+const SIGN_DEEP=[
+"Imix opens the count: the dark, undifferentiated water before anything took shape, the crocodile-back the world was said to rest on. It's nurturing but unpredictable, close to instinct and the body's oldest knowing. Days on this sign favor starting from raw material rather than from a plan — trust what rises from underneath before you can explain it.",
+"Ik' is breath and the wind that carries it — spirit moving through matter, communication, the animating force rather than the form it animates. Good for speaking, listening, and ideas that need to travel; it can also bring restlessness, or words arriving faster than you can hold them.",
+"Ak'b'al is the dark before dawn — dreams, the underworld, the interior. It governs what isn't yet visible: intuition, the subconscious, the first light that hasn't broken yet. Good for inward work, for trusting a hunch you can't fully justify, and for rest that's actually productive rather than avoidant.",
+"K'an is ripeness and the net — what's been gathered, planted, or bound together, whether that's seed corn, wealth, or a web of obligations. It carries a double edge: abundance on one side, entanglement on the other. Fitting for taking stock of what you've accumulated and deciding what's actually yours to keep.",
+"Chikchan is the serpent — life force moving up the spine, raw vitality, and the instinct for justice that comes with a body that knows when something is wrong. Intense and physical; good for anything that needs conviction or nerve, less good for subtlety.",
+"Kimi is death not as an ending but as the hinge a cycle turns on — release, transformation, the ancestors. It asks what needs to be let go of before something new can take its place. Uncomfortable if you're clinging to something, clarifying if you're ready to put it down.",
+"Manik' is the deer — steady, alert, moving through the four directions without losing its footing. Favors coordinated effort, teamwork, and healing work; good for leading by example rather than by force, trusting a pace that looks unhurried but covers real ground.",
+"Lamat is the seed and the star — abundance still ripening rather than already harvested. Gentler and more playful than the signs around it: art, pleasure, fertility in the broad sense. Good for planting something you don't expect to see the results of right away.",
+"Muluk is water as emotion and as payment — what flows, and what's owed. Traditionally a day for making offerings or settling accounts in the widest sense: debts, apologies, gratitude. Rewards honesty about what something actually cost.",
+"Ok is the dog — loyalty, law, and the kind of guidance that comes from someone who's walked the path before you. Good for questions of trust: who has your back, what rules you're actually willing to follow, where you owe faithfulness. Straightforward rather than subtle.",
+"Chuwen is the weaver and the thread — art, craft, and the patience of making something out of many small motions. Associated with time itself, since the count of days was understood as a kind of weaving. Good for work that's cumulative rather than sudden.",
+"Eb' is the road underfoot — destiny read not as fate handed down but as the path you keep choosing to walk. Favors service, humility, and forward motion; good for the unglamorous next step rather than waiting for a grand one.",
+"B'en is the reed — a straight, hollow stalk, read as home, backbone, and the line of descent from parents to children. A sign of structure and authority built from lineage rather than force. Good for family matters, foundations, and standing up straight in a public role.",
+"Ix is the jaguar and the earth altar — feminine power, the wild, and a kind of magic that works by instinct rather than argument. Associated with shamans and healers who move between the visible world and what's underneath it. Good for quiet authority rather than loud persuasion.",
+"Men is the bird — the long view from above, ambition, and the kind of fortune that comes from seeing further than the people around you. Traditionally lucky and far-sighted. Good for planning, stepping back from a problem, and anything that benefits from altitude.",
+"Kib' is the sign of forgiveness and the ancestors — old debts, old wrongs, and the possibility of setting them down. Read as a day for atonement in both directions: forgiving others and admitting your own part. Heavy if avoided, freeing if faced.",
+"Kab'an is the earth and the mind together — thought understood as grounded rather than abstract, knowledge that comes from paying attention to the world rather than escaping it. Good for study, synthesis, and any thinking you actually intend to act on.",
+"Etz'nab' is the obsidian blade — a tool for both cutting and healing, since the same edge that wounds can also lance what's infected. A sign of truth-telling, sometimes sharper than anyone asked for. Good for surgery, literal or otherwise: removing exactly what needs to go, no more.",
+"Kawak is the storm — sudden, communal, and cleansing rather than merely destructive, associated with midwifery and the turbulence around any real beginning. Favors group energy and healing that happens in public rather than alone. Expect intensity; it usually clears the air.",
+"Ajaw closes the count as the sun and the lord — mastery, resolution, and the light that shows a cycle its own shape now that it's complete. The sign of achievement earned rather than granted. Good for finishing, for claiming credit honestly, and for leadership that comes from having done the work."
+];
+const TONE_DEEP=["",
+"Tone 1 is the bare seed — a beginning with nothing built on it yet. It carries intention rather than momentum: what you set down today is less a plan than a direction. Good for starting, not for expecting results.",
+"Tone 2 introduces the tension of two — choice, comparison, the friction that shows up as soon as a single thing has to relate to something else. Can surface conflict or partnership, often both at once. Notice where you're being asked to pick a side.",
+"Tone 3 is the first real motion — energy that wants to go somewhere after the stillness of 1 and the standoff of 2. Favors action over deliberation, and can feel scattered if there's no direction yet to channel it into.",
+"Tone 4 is the four corners — structure, measurement, the point where an idea has to become a foundation solid enough to build on. Good for defining terms, setting boundaries, and the unglamorous work of making something stand.",
+"Tone 5 is the fulcrum at the middle of the thirteen-day count — a surge of power and self-possession, the moment a thing decides what it actually is. Rewards decisive action; can tip into overreach if nothing checks it.",
+"Tone 6 balances the intensity of 5 with rhythm and continuity — things moving together, in step, without anyone forcing the pace. Good for cooperative work, domestic matters, and anything needing consistency more than a burst of effort.",
+"Tone 7 sits at the exact middle of the thirteen — a turning point where the outward push of the first half tips into the inward pull of the second. Favors reflection and recalibration over answers.",
+"Tone 8 restores balance after the midpoint's uncertainty — proportion, fairness, the kind of order that comes from things being weighed rather than forced. Good for resolving disputes and for ceremony in the broad sense: marking something properly.",
+"Tone 9 slows the pace to something closer to gestation than action — patience, incubation, cycles that take as long as they take. Doesn't reward pushing; rewards waiting well, trusting a process that isn't finished yet.",
+"Tone 10 is where an idea finally takes concrete, countable form — the number of fingers, the number of a completed set. Good for finishing, for producing something you can hold or show, less good for staying abstract.",
+"Tone 11 breaks down what tone 10 just finished — a deliberately destabilizing number, clearing out what's rigid so tone 13's culmination has room to happen. Can feel chaotic or exposing; that's closer to the point than a flaw in it.",
+"Tone 12 gathers what the previous eleven days produced and turns it into understanding — less about doing than about seeing clearly what's already been done. Good for review, for teaching what you've learned, before the final push.",
+"Tone 13 closes the cycle at full intensity — the culmination the previous twelve days were building toward, with nothing held in reserve. Can be triumphant or overwhelming depending on what's arriving; either way, it's the number a trecena spends everything to reach."
+];
+
 function tzolkin(jdn){
   return {num:((jdn-584283+3)%13)+1, i:(jdn-584283+19)%20};
 }
@@ -301,6 +386,7 @@ function moonSVG(frac,illum,size){
 
 /* ---------- sun ---------- */
 const ZOD=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const ZODGLYPH=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
 function sunLon(jd){
   const n=jd-2451545.0;
   const L=n360(280.460+0.9856474*n),g=n360(357.528+0.9856003*n)*D2R;
@@ -344,11 +430,11 @@ function isRetro(name,jd){
 }
 
 const PLANETS=[
- {n:"Mercury",ab:"ME",c:"#5FA8C4",rules:"mind, speech, the story you tell about it"},
- {n:"Venus",ab:"VE",c:"#C0546A",rules:"worth, relationship, what you value"},
- {n:"Mars",ab:"MA",c:"#C77B4A",rules:"drive, anger, the capacity to push back"},
- {n:"Jupiter",ab:"JU",c:"#7B8FBF",rules:"meaning, growth, belief"},
- {n:"Saturn",ab:"SA",c:"#6C7385",rules:"limit, structure, duty, time"}
+ {n:"Mercury",ab:"ME",g:"☿",c:"#8FB8D8",rules:"mind, speech, the story you tell about it"},
+ {n:"Venus",ab:"VE",g:"♀",c:"#C0546A",rules:"worth, relationship, what you value"},
+ {n:"Mars",ab:"MA",g:"♂",c:"#C77B4A",rules:"drive, anger, the capacity to push back"},
+ {n:"Jupiter",ab:"JU",g:"♃",c:"#7B8FBF",rules:"meaning, growth, belief"},
+ {n:"Saturn",ab:"SA",g:"♄",c:"#D8B673",rules:"limit, structure, duty, time"}
 ];
 
 /* ---------- render ---------- */
@@ -447,7 +533,7 @@ function detailHTML(y,m,d,jd,t,sg,L,sl){
   const dow=new Date(Date.UTC(y,m,d)).getUTCDay();
   const rx=PLANETS.filter(p=>isRetro(p.n,jd));
   const rxHTML=rx.length
-    ? rx.map(p=>`<div><b>${p.n}</b> retrograde in ${signOf(geoLon(p.n,jd))} — ${p.rules}</div>`).join("")
+    ? rx.map(p=>`<div><b>${p.g} ${p.n}</b> retrograde in ${signOf(geoLon(p.n,jd))} — ${p.rules}</div>`).join("")
     : `<div>None of the five in retrograde.</div>`;
 
   let synth=[];
@@ -466,19 +552,21 @@ function detailHTML(y,m,d,jd,t,sg,L,sl){
       <div class="dblock">
         <div class="dlabel">The day sign</div>
         <p>${sg[2]}</p>
+        <details><summary></summary><p>${SIGN_DEEP[t.i]}</p></details>
       </div>
       <div class="dblock">
         <div class="dlabel">The tone — ${t.num}</div>
         <p>${TONES[t.num]}</p>
+        <details><summary></summary><p>${TONE_DEEP[t.num]}</p></details>
       </div>
       <div class="dblock">
-        <div class="dlabel">Moon</div>
+        <div class="dlabel">☽ Moon</div>
         <p>${phaseName(L.frac)} · ${(L.illum*100).toFixed(0)}% lit<br>
         <span class="q">${L.age.toFixed(1)} days since new · ${L.toNext.toFixed(1)} days to next new</span></p>
       </div>
       <div class="dblock">
-        <div class="dlabel">Sun</div>
-        <p>${degIn(sl).toFixed(1)}° ${signOf(sl)}</p>
+        <div class="dlabel">☉ Sun</div>
+        <p>${degIn(sl).toFixed(1)}° ${signOf(sl)} ${ZODGLYPH[ZOD.indexOf(signOf(sl))]}</p>
       </div>
       <div class="dblock" style="grid-column:1/-1">
         <div class="dlabel">Retrograde</div>
@@ -490,7 +578,7 @@ function detailHTML(y,m,d,jd,t,sg,L,sl){
 
 /* ---------- legend ---------- */
 document.getElementById("legend").innerHTML =
-  PLANETS.map(p=>`<span class="key"><span class="swatch" style="background:${p.c}"></span>${p.n} retrograde</span>`).join("")
+  PLANETS.map(p=>`<span class="key"><span class="swatch" style="background:${p.c};color:${p.c}"></span>${p.g} ${p.n} retrograde</span>`).join("")
   + `<span class="key" style="color:var(--dim)">Ribbon length = how much of the year that planet spends retrograde.</span>`;
 
 /* ---------- init ---------- */
